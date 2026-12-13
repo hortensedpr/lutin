@@ -2,6 +2,8 @@
 
 Gérer ses cadeaux de Noël et toute l'année : occasions, budget, listes d'envies, idées et historique.
 
+<p><img src="docs/captures/lutin-desk-fr.jpg" width="62%" alt="Capture ordinateur"> <img src="docs/captures/lutin-m2-fr.jpg" width="20%" alt="Capture téléphone"></p>
+
 **Démo :** https://lutin-cadeaux.vercel.app
 
 ## Ce que fait l'appli
