@@ -1,0 +1,22 @@
+{
+  "name": "Lutin · Cadeaux & occasions",
+  "short_name": "Lutin",
+  "description": "Cadeaux de Noël et de toute l'année : occasions, budget, listes d'envies, idées et historique.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF7F2",
+  "theme_color": "#1E5B47",
+  "lang": "fr",
+  "categories": ["lifestyle", "productivity", "shopping"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Nouveau cadeau", "url": "/?new=gift" }
+  ]
+}

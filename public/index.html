@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lutin · Cadeaux & occasions</title>
+<meta name="description" content="Gérez vos cadeaux de Noël et toute l'année : occasions, budget, listes d'envies, idées et historique. Fonctionne hors ligne.">
+<meta name="theme-color" content="#1E5B47">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Lutin">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/icons/favicon.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="lock" hidden></div>
+<div id="app" hidden>
+  <header class="topbar">
+    <button class="brand" data-action="go" data-route="home" aria-label="Lutin">
+      <img src="/icons/icon-192.png" alt="" width="30" height="30"><span>Lutin</span>
+    </button>
+    <div class="top-actions">
+      <span class="offline-badge" id="offline" hidden data-i18n="offline">Hors ligne</span>
+      <button class="icon-btn" data-action="openSettings" data-i18n-aria="settings" aria-label="Réglages">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.5 7.5 0 0 0-1.7-1L15 3.5h-4L10.6 6a7.5 7.5 0 0 0-1.7 1l-2.4-1-2 3.4L4.6 11a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.5 7.5 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.5 7.5 0 0 0 1.7-1l2.4 1 2-3.4-2.2-1.6ZM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7Z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="view" tabindex="-1"></main>
+  <button class="fab" id="fab" data-action="fab" aria-label="+">
+    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>
+  </button>
+  <nav class="nav" aria-label="Navigation">
+    <button class="nav-btn" data-action="go" data-route="home"><span class="ni">🏠</span><span data-i18n="nav_home">Accueil</span></button>
+    <button class="nav-btn" data-action="go" data-route="gifts"><span class="ni">🎁</span><span data-i18n="nav_gifts">Cadeaux</span></button>
+    <button class="nav-btn" data-action="go" data-route="calendar"><span class="ni">📅</span><span data-i18n="nav_calendar">Agenda</span></button>
+    <button class="nav-btn" data-action="go" data-route="people"><span class="ni">👥</span><span data-i18n="nav_people">Proches</span></button>
+    <button class="nav-btn" data-action="go" data-route="wishes"><span class="ni">⭐</span><span data-i18n="nav_wishes">Envies</span></button>
+  </nav>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>Lutin a besoin de JavaScript.</noscript>
+<script src="/i18n.js"></script>
+<script src="/catalog.js"></script>
+<script src="/card.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
