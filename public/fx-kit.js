@@ -11,7 +11,7 @@
   var ROOT = cfg('root', 'body'), SPLIT = cfg('split', ''), REVEAL = cfg('reveal', ''), TILT = cfg('tilt', ''), CUR = cfg('cursor', ''), LABEL = cfg('cursor-label', ''), ACC = cfg('accent', '#ff3b1f');
 
   var css = document.createElement('style');
-  css.textContent = '.fxk-w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.1em;margin-bottom:-.1em}' +
+  css.textContent = '.fxk-w{display:inline-block;white-space:nowrap;overflow:hidden;vertical-align:bottom;padding-bottom:.1em;margin-bottom:-.1em}' +
     '.fxk-c{display:inline-block;animation:fxk-up .9s cubic-bezier(.16,1,.3,1) both}@keyframes fxk-up{from{transform:translateY(108%) rotate(8deg)}}' +
     '.fxk-r{transition:clip-path 1s cubic-bezier(.65,0,.35,1),opacity .8s ease,transform 1s cubic-bezier(.16,1,.3,1)}' +
     '.fxk-r:not(.fxk-in){clip-path:inset(0 0 100% 0);opacity:.01;transform:translateY(34px) scale(.98)}' +

@@ -205,11 +205,13 @@ function occRow(o) {
     <div class="pill-count ${o.days <= 7 ? 'hot' : ''}">${esc(countdown(o.days))}</div>
   </div>`;
 }
+// Un mot long (« Anniversaire ») doit tenir sur une ligne : le titre rétrécit au lieu de couper le mot
+function longWord(s) { const n = Math.max(...String(s).split(/[\s-]+/).map(w => w.length)); return n > 13 ? ' class="mot-xl"' : n > 8 ? ' class="mot-l"' : ''; }
 function heroCard(o) {
   const g = giftsForOcc(o), s = sums(g);
   return `<section class="hero ${o.type === 'christmas' ? 'xmas' : ''}">
     <div class="hero-top"><span class="hero-ico">${oi(o.type, 18)}</span><span class="hero-kind">${t('nextUp')}</span></div>
-    <h2>${esc(occTitle(o))}</h2>
+    <h2${longWord(occTitle(o))}>${esc(occTitle(o))}</h2>
     <div class="hero-count${o.days > 99 ? ' long' : ''}"><b>${o.days}</b><span>${t(o.days === 1 ? 'dayLeft' : 'daysLeft')}</span></div>
     <p class="hero-date">${esc(fdate(o.next, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))}</p>
     <div class="hero-bud">${budgetBar(s.spent, s.planned, o.budget)}</div>
