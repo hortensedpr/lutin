@@ -3,7 +3,7 @@
    lutinCard() est autonome (aucune dépendance) : elle sert dans l'appli ET dans les fichiers .html téléchargés. */
 function lutinCard(root, d) {
   const T = {
-    fr: { title: 'Joyeux anniversaire', tap: 'Touchez l’écran ✨', blow: 'Touchez le gâteau pour souffler les bougies 🕯️', pop: 'Éclatez les ballons ! 🎈', from: 'De la part de', age: '{a} ans !', replay: 'Rejouer', made: 'Créé avec Lutin' },
+    fr: { title: 'Joyeux anniversaire', tap: 'Touche l’écran ✨', blow: 'Touche le gâteau pour souffler les bougies 🕯️', pop: 'Éclate les ballons ! 🎈', from: 'De la part de', age: '{a} ans !', replay: 'Rejouer', made: 'Créé avec Lutin' },
     en: { title: 'Happy birthday', tap: 'Tap the screen ✨', blow: 'Tap the cake to blow out the candles 🕯️', pop: 'Pop the balloons! 🎈', from: 'From', age: 'Turning {a}!', replay: 'Replay', made: 'Made with Lutin' },
     es: { title: 'Feliz cumpleaños', tap: 'Toca la pantalla ✨', blow: 'Toca la tarta para soplar las velas 🕯️', pop: '¡Revienta los globos! 🎈', from: 'De parte de', age: '¡{a} años!', replay: 'Repetir', made: 'Creado con Lutin' },
     de: { title: 'Alles Gute zum Geburtstag', tap: 'Tippe auf den Bildschirm ✨', blow: 'Tippe auf den Kuchen, um die Kerzen auszupusten 🕯️', pop: 'Lass die Ballons platzen! 🎈', from: 'Von', age: '{a} Jahre!', replay: 'Nochmal', made: 'Erstellt mit Lutin' },
@@ -188,10 +188,10 @@ function lutinCard(root, d) {
 }
 
 /* ---------- Intégration dans l'appli Lutin ---------- */
-const CARD_TPL = { confetti: '🎊', balloons: '🎈', cake: '🎂', fireworks: '🎆' };
+const CARD_TPL = { confetti: 'party-popper', balloons: 'balloon', cake: 'cake', fireworks: 'sparkles' };
 const CARD_LANGS = ['fr', 'en', 'es', 'de', 'pt'];
 const CI18N = {
-  fr: { makeCard: 'Carte animée', cardTitle: 'Carte d’anniversaire animée', tpl_confetti: 'Confettis', tpl_balloons: 'Ballons', tpl_cake: 'Gâteau', tpl_fireworks: 'Feu d’artifice', to: 'Pour', age: 'Âge (facultatif)', heading: 'Titre (facultatif)', defTitle: 'Joyeux anniversaire', message: 'Message', suggest: '✨ Suggérer un message', from: 'De la part de', cardLang: 'Langue de la carte', preview: 'Aperçu', send: 'Envoyer', shareTitle: 'Envoyer la carte', shareIntro: 'La carte s’ouvre en plein écran dans le navigateur, sans rien installer.', shareMsg: '🎉 Une surprise pour toi, {name} !', subject: 'Une carte pour {name} 🎂', html: 'Télécharger en .html', htmlHint: 'Le fichier .html s’ouvre dans n’importe quel navigateur, même sans connexion. Le lien reste plus simple à ouvrir sur un téléphone.', edit: 'Modifier', downloaded: 'Carte téléchargée', soon: '🎂 {name} fête son anniversaire {when} : préparez-lui une carte animée', go: 'Créer', closeCard: 'Fermer',
+  fr: { makeCard: 'Carte animée', cardTitle: 'Carte d’anniversaire animée', tpl_confetti: 'Confettis', tpl_balloons: 'Ballons', tpl_cake: 'Gâteau', tpl_fireworks: 'Feu d’artifice', to: 'Pour', age: 'Âge (facultatif)', heading: 'Titre (facultatif)', defTitle: 'Joyeux anniversaire', message: 'Message', suggest: '✨ Suggérer un message', from: 'De la part de', cardLang: 'Langue de la carte', preview: 'Aperçu', send: 'Envoyer', shareTitle: 'Envoyer la carte', shareIntro: 'La carte s’ouvre en plein écran dans le navigateur, sans rien installer.', shareMsg: '🎉 Une surprise pour toi, {name} !', subject: 'Une carte pour {name} 🎂', html: 'Télécharger en .html', htmlHint: 'Le fichier .html s’ouvre dans n’importe quel navigateur, même sans connexion. Le lien reste plus simple à ouvrir sur un téléphone.', edit: 'Modifier', downloaded: 'Carte téléchargée', soon: '🎂 {name} fête son anniversaire {when} : prépare-lui une carte animée', go: 'Créer', closeCard: 'Fermer',
     sug: ['Joyeux anniversaire {name} ! Que cette nouvelle année t’apporte plein de belles surprises 🎁', 'Bon anniversaire {name} ! Merci d’être toi. Je t’embrasse très fort ❤️', '{name}, une année de plus et toujours aussi génial·e ! Profite bien de ta journée 🥳', 'Plein de bonheur, de rires et de projets fous pour cette nouvelle année, {name} ✨'] },
   en: { makeCard: 'Animated card', cardTitle: 'Animated birthday card', tpl_confetti: 'Confetti', tpl_balloons: 'Balloons', tpl_cake: 'Cake', tpl_fireworks: 'Fireworks', to: 'For', age: 'Age (optional)', heading: 'Title (optional)', defTitle: 'Happy birthday', message: 'Message', suggest: '✨ Suggest a message', from: 'From', cardLang: 'Card language', preview: 'Preview', send: 'Send', shareTitle: 'Send the card', shareIntro: 'The card opens full screen in the browser, nothing to install.', shareMsg: '🎉 A little surprise for you, {name}!', subject: 'A card for {name} 🎂', html: 'Download as .html', htmlHint: 'The .html file opens in any browser, even offline. The link is easier to open on a phone.', edit: 'Edit', downloaded: 'Card downloaded', soon: '🎂 {name}’s birthday is {when}: make them an animated card', go: 'Create', closeCard: 'Close',
     sug: ['Happy birthday {name}! May this year bring you lots of lovely surprises 🎁', 'Happy birthday {name}! Thanks for being you. Big hugs ❤️', '{name}, another year older and still as awesome! Enjoy your day 🥳', 'Wishing you joy, laughter and wild adventures this year, {name} ✨'] },
@@ -270,8 +270,8 @@ function cardForm(pid, prev) {
   const d0 = prev || { t: 'confetti', n: p.name, a: age, h: '', m: '', f: state.me.name || '', l: curLang() };
   let sugI = 0;
   openSheet(`<form class="form" novalidate>
-    <h2>🎉 ${ct('cardTitle')}</h2>
-    <div class="type-grid" style="grid-template-columns:repeat(4,1fr)">${Object.entries(CARD_TPL).map(([k, e]) => `<label><input type="radio" name="t" value="${k}" ${d0.t === k ? 'checked' : ''}><span>${e}<small>${ct('tpl_' + k)}</small></span></label>`).join('')}</div>
+    <h2>${ct('cardTitle')}</h2>
+    <div class="type-grid" style="grid-template-columns:repeat(4,1fr)">${Object.entries(CARD_TPL).map(([k, e]) => `<label><input type="radio" name="t" value="${k}" ${d0.t === k ? 'checked' : ''}><span>${ic(e, 20)}<small>${ct('tpl_' + k)}</small></span></label>`).join('')}</div>
     <div class="row2"><label>${ct('to')}<input name="n" maxlength="40" value="${esc(d0.n)}" required></label>
     <label>${ct('age')}<input name="a" inputmode="numeric" maxlength="3" value="${esc(d0.a)}"></label></div>
     <label>${ct('heading')}<input name="h" maxlength="60" value="${esc(d0.h)}" placeholder="${esc(ct('defTitle', null, d0.l))}"></label>

@@ -1,7 +1,7 @@
 /* Lutin service worker : l'appli entière est mise en cache pour fonctionner hors ligne. */
-const CACHE = 'lutin-v1.1.0';
-const SHELL = ['/', '/index.html', '/styles.css', '/app.js', '/i18n.js', '/catalog.js', '/card.js', '/manifest.webmanifest',
-  '/fonts/inter.woff2', '/fonts/fraunces.woff2', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/icons/favicon.png'];
+const CACHE = 'lutin-v2.4.1';
+const SHELL = ['/', '/index.html', '/styles.css', '/guide.js', '/guide.css', '/app.js', '/i18n.js', '/catalog.js', '/card.js', '/manifest.webmanifest',
+  '/icons.js', '/motion.js', '/fx-kit.js', '/fonts/archivo.woff2', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/icons/favicon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));

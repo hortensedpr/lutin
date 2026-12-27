@@ -13,6 +13,7 @@ Gérer ses cadeaux de Noël et toute l'année : occasions, budget, listes d'envi
 - Fiches des proches et listes d'envies, y compris la sienne.
 - 5 langues (français, anglais, espagnol, allemand, portugais).
 - Appli installable qui fonctionne hors ligne. Les données restent sur l'appareil.
+- Guide intégré : à quoi sert l'appli, comment elle marche et comment l'installer.
 
 ## Technique
 HTML/CSS/JavaScript sans framework (`public/`). Le build (`build.mjs`, esbuild + sharp) minifie le code et génère les icônes. En-têtes de sécurité stricts (CSP, HSTS…) dans `vercel.json`.

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lutin · Cadeaux & occasions</title>
-<meta name="description" content="Gérez vos cadeaux de Noël et toute l'année : occasions, budget, listes d'envies, idées et historique. Fonctionne hors ligne.">
-<meta name="theme-color" content="#1E5B47">
+<meta name="description" content="Gère tes cadeaux de Noël et toute l'année : occasions, budget, listes d'envies, idées et historique. Fonctionne hors ligne.">
+<meta name="theme-color" content="#2B35D8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -13,9 +13,10 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" href="/icons/favicon.png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/guide.css">
+<script src="/guide.js" defer></script>
 </head>
 <body>
 <div id="lock" hidden></div>
@@ -36,18 +37,21 @@
     <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>
   </button>
   <nav class="nav" aria-label="Navigation">
-    <button class="nav-btn" data-action="go" data-route="home"><span class="ni">🏠</span><span data-i18n="nav_home">Accueil</span></button>
-    <button class="nav-btn" data-action="go" data-route="gifts"><span class="ni">🎁</span><span data-i18n="nav_gifts">Cadeaux</span></button>
-    <button class="nav-btn" data-action="go" data-route="calendar"><span class="ni">📅</span><span data-i18n="nav_calendar">Agenda</span></button>
-    <button class="nav-btn" data-action="go" data-route="people"><span class="ni">👥</span><span data-i18n="nav_people">Proches</span></button>
-    <button class="nav-btn" data-action="go" data-route="wishes"><span class="ni">⭐</span><span data-i18n="nav_wishes">Envies</span></button>
+    <button class="nav-btn" data-action="go" data-route="home"><span class="ni"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span><span data-i18n="nav_home">Accueil</span></button>
+    <button class="nav-btn" data-action="go" data-route="gifts"><span class="ni"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="5" rx="1"/><path d="M5 13v7h14v-7"/><path d="M12 8v12"/><path d="M12 8c-1.5-3-5-3.5-5-1 0 1.5 2.5 1 5 1zM12 8c1.5-3 5-3.5 5-1 0 1.5-2.5 1-5 1z"/></svg></span><span data-i18n="nav_gifts">Cadeaux</span></button>
+    <button class="nav-btn" data-action="go" data-route="calendar"><span class="ni"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/></svg></span><span data-i18n="nav_calendar">Agenda</span></button>
+    <button class="nav-btn" data-action="go" data-route="people"><span class="ni"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c.8-3.3 3.2-5 6-5s5.2 1.7 6 5"/><circle cx="16.5" cy="9" r="2.6"/><path d="M16.5 14.3c2.3.2 4 1.8 4.5 5.2"/></svg></span><span data-i18n="nav_people">Proches</span></button>
+    <button class="nav-btn" data-action="go" data-route="wishes"><span class="ni"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span><span data-i18n="nav_wishes">Envies</span></button>
   </nav>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript>Lutin a besoin de JavaScript.</noscript>
 <script src="/i18n.js"></script>
+<script src="/icons.js"></script>
 <script src="/catalog.js"></script>
 <script src="/card.js"></script>
+<script src="/motion.js"></script>
+<script src="/fx-kit.js" data-root="#view" data-split=".hello h1, .page-title, .hero h2, .group-head h2" data-reveal=".card, .item, .stat, .rec, .occ-row, .person-row, .group-head" data-tilt=".hero, .stat, .item" data-cursor=".item, .occ-row, .person-row, .hero" data-cursor-label="Ouvrir" data-accent="#FF5FA2"></script>
 <script src="/app.js"></script>
 </body>
 </html>

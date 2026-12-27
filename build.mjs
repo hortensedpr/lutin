@@ -12,7 +12,7 @@ const svg = readFileSync('public/icon.svg');
 const icon = (size, pad, file) => {
   const inner = Math.round(size * (1 - 2 * pad));
   return sharp(svg).resize(inner, inner).png().toBuffer().then(buf =>
-    sharp({ create: { width: size, height: size, channels: 4, background: '#1E5B47' } })
+    sharp({ create: { width: size, height: size, channels: 4, background: '#2B35D8' } })
       .composite([{ input: buf, gravity: 'center' }]).png().toFile('dist/icons/' + file));
 };
 await Promise.all([
@@ -20,9 +20,8 @@ await Promise.all([
   icon(180, 0, 'apple-touch-icon.png'), icon(48, 0, 'favicon.png')
 ]);
 
-cpSync('node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2', 'dist/fonts/inter.woff2');
-cpSync('node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2', 'dist/fonts/fraunces.woff2');
+cpSync('node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2', 'dist/fonts/archivo.woff2');
 
-for (const f of ['app.js', 'i18n.js', 'catalog.js', 'card.js', 'sw.js', 'styles.css'])
+for (const f of ['app.js', 'icons.js', 'motion.js', 'fx-kit.js', 'guide.js', 'i18n.js', 'catalog.js', 'card.js', 'sw.js', 'styles.css'])
   buildSync({ entryPoints: ['public/' + f], outfile: 'dist/' + f, minify: true, target: f.endsWith('.css') ? undefined : 'es2020', allowOverwrite: true, logLevel: 'error' });
 console.log('Lutin build OK');
