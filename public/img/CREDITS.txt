@@ -1,5 +1,2 @@
-Photos
-- ruban.webp : texture de Soft UI Design System (Creative Tim, MIT)
-- ciseaux.webp : détourés depuis une photo de Stylish Portfolio (Start Bootstrap, MIT)
-
-Licence MIT : https://opensource.org/license/mit
+Paquets et papiers : dessines pour Lutin.
+Police Archivo : SIL Open Font License.

@@ -1,6 +1,6 @@
 /* Lutin service worker : l'appli entière est mise en cache pour fonctionner hors ligne. */
 const CACHE = 'lutin-v3.0.0';
-const SHELL = ['/', '/index.html', '/styles.css', '/ruban.css', '/img/ruban.webp', '/img/ciseaux.webp', '/fonts/shrikhand.woff2', '/fonts/geist.woff2', '/guide.js', '/guide.css', '/app.js', '/i18n.js', '/catalog.js', '/card.js', '/manifest.webmanifest',
+const SHELL = ['/', '/index.html', '/styles.css', '/paquets.css', '/img/paquet-raye.webp', '/img/paquet-pois.webp', '/img/paquet-vichy.webp', '/img/paquet-fleurs.webp', '/img/paquet-carton.webp', '/img/soie.webp', '/guide.js', '/guide.css', '/app.js', '/i18n.js', '/catalog.js', '/card.js', '/manifest.webmanifest',
   '/icons.js', '/motion.js', '/fx-kit.js', '/fonts/archivo.woff2', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/icons/favicon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {

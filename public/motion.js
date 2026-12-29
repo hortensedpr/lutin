@@ -1,5 +1,5 @@
 /* Lutin · animations (Web Animations API, sans dépendance, hors ligne).
-   Arrivée en cascade des cartes, ruban du héros (en CSS), compteurs qui défilent,
+   Arrivée en cascade des cartes, paquet du héros (en CSS), compteurs qui défilent,
    barres de budget qui se remplissent, apparition au défilement, feuilles en cascade, boutons aimantés à la souris.
    Tout est coupé si l'appareil demande moins d'animations. */
 (function () {

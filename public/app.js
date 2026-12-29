@@ -199,7 +199,7 @@ function occRow(o) {
   const g = giftsForOcc(o), s = sums(g);
   const act = o.virtual ? `data-action="openPerson" data-id="${o.personId}"` : `data-action="editOcc" data-id="${o.id}"`;
   return `<div class="card occ-row" ${act} role="button" tabindex="0">
-    <div class="occ-ico">${oi(o.type, 22)}</div>
+    <div class="occ-paquets">${(g.length ? g.slice(0, 2) : [null]).map(x => paquet(x)).join('')}</div>
     <div class="occ-main"><div class="occ-title">${esc(occTitle(o))}</div><div class="muted small">${esc(fdate(o.next, { weekday: 'short', day: 'numeric', month: 'long' }))} · ${g.length} ${t(g.length > 1 ? 'giftsLc' : 'giftLc')}</div>
     ${o.budget || g.length ? budgetBar(s.spent, s.planned, o.budget) : ''}</div>
     <div class="pill-count ${o.days <= 7 ? 'hot' : ''}">${esc(countdown(o.days))}</div>
@@ -207,19 +207,29 @@ function occRow(o) {
 }
 // Un mot long (« Anniversaire ») doit tenir sur une ligne : le titre rétrécit au lieu de couper le mot
 function longWord(s) { const n = Math.max(...String(s).split(/[\s-]+/).map(w => w.length)); return n > 13 ? ' class="mot-xl"' : n > 8 ? ' class="mot-l"' : ''; }
-// Le ruban : son tracé, et la part déroulée selon l'avancée des cadeaux (idée, acheté, emballé, offert)
-const RUBAN = 'M-40 130C90 40 175 300 92 345C16 385 0 280 120 250C260 215 430 285 336 385C262 462 150 405 200 325C246 255 360 330 290 420C240 480 200 500 150 620';
-const rubanSvg = (k, off) => `<svg class="${k}" viewBox="0 0 390 560" fill="none" aria-hidden="true"><defs><mask id="ru-${k}" maskUnits="userSpaceOnUse" x="-60" y="0" width="520" height="700"><path d="${RUBAN}" pathLength="100" stroke="#fff" stroke-width="46" stroke-linejoin="round" stroke-dasharray="100 100" stroke-dashoffset="${off}"/></mask></defs><g mask="url(#ru-${k})"><image href="/img/ruban.webp" x="-60" y="0" width="520" height="640" preserveAspectRatio="xMidYMid slice"/></g></svg>`;
+// Les paquets : une idée est un contour vide, un achat une boîte en carton, puis le papier et le nœud, enfin le paquet ouvert.
+// Chaque proche garde toujours le même papier.
+const PAPIERS = ['raye', 'pois', 'vichy', 'fleurs'];
+const papier = g => PAPIERS[g.personId ? Math.max(0, state.people.findIndex(p => p.id === g.personId)) % 4 : 0];
+function paquet(g, k = 'mini') {
+  const st = g ? g.status : 'idea', im = n => `<img src="/img/paquet-${n}.webp" alt="">`;
+  const c = st === 'idea' ? `<span class="vide">${g && k === 'grand' ? esc(g.title) : '?'}</span>`
+    : st === 'bought' ? im('carton') : st === 'wrapped' ? `<span class="moitie g">${im(papier(g))}</span><span class="moitie d">${im(papier(g))}</span>`
+    : k === 'grand' ? `<span class="soie">${esc(g.title)}</span><span class="moitie g">${im(papier(g))}</span><span class="moitie d">${im(papier(g))}</span>` : `<span class="soie">✓</span>`;
+  return `<span class="paquet ${k} p-${st}${g && stamped === g.id ? ' frais' : ''}" aria-hidden="true">${c}</span>`;
+}
 function heroCard(o) {
-  const g = giftsForOcc(o), s = sums(g), n = st => g.filter(x => x.status === st).length;
-  const pas = g.length ? g.reduce((a, x) => a + Math.min(STATUSES.indexOf(x.status), 2), 0) / (g.length * 2) : -.15, off = Math.round(80 * (1 - pas));
-  const p = o.personId && person(o.personId), mot = p ? p.name : occTitle(o), sous = p ? t('type_' + o.type) : t('nextUp');
-  return `<section class="hero${g.length && n('given') === g.length ? ' offert' : ''}">
-    <div class="ruban-scene">${rubanSvg('derriere', off)}<h2 style="--n:${Math.max(4, mot.length)}">${esc(mot)}</h2>${rubanSvg('devant', off)}<img class="ciseaux" src="/img/ciseaux.webp" alt=""></div>
-    <div class="hero-info"><p><b>${esc(sous)}</b>${esc(fdate(o.next, { weekday: 'long', day: 'numeric', month: 'long' }))}</p><div class="hero-count"><b>${o.days}</b><span>${t(o.days === 1 ? 'dayLeft' : 'daysLeft')}</span></div></div>
-    <div class="etapes">${STATUSES.map(st => `<button class="${n(st) ? 'on' : ''}" data-action="filterOcc" data-id="${o.id}"><b>${n(st)}</b>${t('st_' + st)}</button>`).join('')}</div>
-    <div class="hero-bud">${budgetBar(s.spent, s.planned, o.budget)}</div>
-    <div class="hero-actions"><button class="btn light" data-action="filterOcc" data-id="${o.id}">${t('seeGifts')} (${g.length})</button><button class="btn ghost-light" data-action="newGift" data-occ="${o.id}">${ic('plus', 16)}${t('addGift')}</button></div>
+  const g = [...giftsForOcc(o)].sort((a, b) => STATUSES.indexOf(a.status) - STATUSES.indexOf(b.status)), s = sums(g);
+  const m = g.find(x => x.id === ui.heroGift) || g[0], p = o.personId && person(o.personId), nom = p ? p.name : occTitle(o), q = m && person(m.personId);
+  const quand = o.days === 0 ? t('today') : o.days === 1 ? t('tomorrow') : `${o.days} ${t('daysLeft')}`;
+  return `<section class="hero">
+    <h2 class="hero-nom" style="--n:${Math.max(6, ...nom.split(/\s+/).map(w => w.length), quand.length)}">${esc(nom)}<br>${esc(quand)}</h2>
+    <button class="hero-paquet" ${m ? `data-action="editGift" data-id="${m.id}" aria-label="${esc(m.title)}"` : `data-action="newGift" data-occ="${o.id}" aria-label="${t('addGift')}"`}>${paquet(m, 'grand')}
+      <span class="etq">${m ? `${esc(m.title)}<small>${[q && !p ? esc(q.name) : '', m.price ? money(m.price) : '', esc(fdate(o.next, { day: 'numeric', month: 'long' }))].filter(Boolean).join(', ')}</small>` : `${t('addIdea')}<small>${esc(fdate(o.next, { day: 'numeric', month: 'long' }))}</small>`}</span></button>
+    ${m ? `<div class="etapes" role="group" aria-label="${t('changeStatus')}">${STATUSES.map(st => `<button data-action="setStatus" data-id="${m.id}" data-st="${st}" aria-pressed="${m.status === st}">${t('st_' + st)}</button>`).join('')}</div>` : ''}
+    ${g.length > 1 ? `<div class="rayon">${g.map(x => `<button data-action="heroGift" data-id="${x.id}" aria-pressed="${x === m}" aria-label="${esc(x.title)}">${paquet(x)}</button>`).join('')}</div>` : ''}
+    ${o.budget || g.length ? budgetBar(s.spent, s.planned, o.budget) : ''}
+    <div class="hero-actions"><button class="btn primary" data-action="filterOcc" data-id="${o.id}">${t('seeGifts')} (${g.length})</button><button class="btn ghost" data-action="newGift" data-occ="${o.id}">${t('addGift')}</button></div>
   </section>`;
 }
 function yearBudgetCard() {
@@ -236,7 +246,7 @@ function giftItem(g, showOcc = false) {
   const p = person(g.personId), o = showOcc && g.occasionId ? findOcc(g.occasionId) : null;
   const link = safeUrl(g.link);
   return `<div class="item" data-action="editGift" data-id="${g.id}" role="button" tabindex="0">
-    ${p ? avatar(p, 'sm') : `<span class="avatar sm" data-h="x">${ic('gift', 16)}</span>`}
+    ${paquet(g)}
     <div class="item-main"><div class="item-title">${esc(g.title)}</div>
       <div class="item-sub">${p ? esc(p.name) : t('forMe')}${o ? ' · ' + esc(occTitle(o)) : ''}${link ? ` · <a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${t('link')} ↗</a>` : ''}</div></div>
     <div class="item-right">${g.price ? `<div class="price">${money(g.price)}</div>` : ''}
@@ -266,7 +276,7 @@ const VIEWS = {
       h += `<button class="alert" data-action="newGift" data-occ="${a.id}">${ic('bell', 18)}<span>${esc(t('alertNoGift', { occ: occTitle(a), when: countdown(a.days) }))}</span><b>${t('addIdea')}</b></button>`;
     const c = { idea: 0, bought: 0, wrapped: 0 };
     state.gifts.forEach(g => { if (g.status in c) c[g.status]++; });
-    h += `<section class="grid3">${['idea', 'bought', 'wrapped'].map(s => `<button class="stat" data-action="go" data-route="gifts"><span class="stat-ico">${ic(ST_I[s], 18)}</span><b>${c[s]}</b><span>${t('st_' + s + '_pl')}</span></button>`).join('')}</section>`;
+    h += `<section class="grid3">${['idea', 'bought', 'wrapped'].map(s => `<button class="stat" data-action="go" data-route="gifts">${paquet({ status: s, personId: s })}<b>${c[s]}</b><span>${t('st_' + s + '_pl')}</span></button>`).join('')}</section>`;
     h += yearBudgetCard();
     h += `<section><div class="sec-head"><h2>${t('upcoming')}</h2><button class="link" data-action="go" data-route="calendar">${t('seeAll')}</button></div>
       <div class="stack">${up.length ? up.slice(0, 4).map(occRow).join('') : empty(ic('calendar-days', 30), t('noOccasions'))}</div></section>`;
@@ -847,6 +857,13 @@ const ACTIONS = {
     stamped = g.id; commit(); toast(t('st_' + g.status));
     const sh = $('.sheet[data-person]'); if (sh) openPerson(sh.dataset.person);
   },
+  setStatus: d => {
+    const g = state.gifts.find(x => x.id === d.id); if (!g || g.status === d.st) return;
+    g.status = d.st;
+    if (g.status === 'given' && !g.givenAt) g.givenAt = iso(new Date());
+    ui.heroGift = stamped = g.id; commit(); toast(t('st_' + g.status));
+  },
+  heroGift: d => { ui.heroGift = d.id; render(); },
   filterOcc: d => { route = 'gifts'; ui.giftsTab = 'active'; ui.giftOcc = d.id; render(); },
   newOcc: d => occForm(null, { date: d.date }),
   editOcc: d => occForm(d.id),
