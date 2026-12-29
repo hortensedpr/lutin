@@ -207,13 +207,17 @@ function occRow(o) {
 }
 // Un mot long (« Anniversaire ») doit tenir sur une ligne : le titre rétrécit au lieu de couper le mot
 function longWord(s) { const n = Math.max(...String(s).split(/[\s-]+/).map(w => w.length)); return n > 13 ? ' class="mot-xl"' : n > 8 ? ' class="mot-l"' : ''; }
+// Le ruban : son tracé, et la part déroulée selon l'avancée des cadeaux (idée, acheté, emballé, offert)
+const RUBAN = 'M-40 130C90 40 175 300 92 345C16 385 0 280 120 250C260 215 430 285 336 385C262 462 150 405 200 325C246 255 360 330 290 420C240 480 200 500 150 620';
+const rubanSvg = (k, off) => `<svg class="${k}" viewBox="0 0 390 560" fill="none" aria-hidden="true"><defs><mask id="ru-${k}" maskUnits="userSpaceOnUse" x="-60" y="0" width="520" height="700"><path d="${RUBAN}" pathLength="100" stroke="#fff" stroke-width="46" stroke-linejoin="round" stroke-dasharray="100 100" stroke-dashoffset="${off}"/></mask></defs><g mask="url(#ru-${k})"><image href="/img/ruban.webp" x="-60" y="0" width="520" height="640" preserveAspectRatio="xMidYMid slice"/></g></svg>`;
 function heroCard(o) {
-  const g = giftsForOcc(o), s = sums(g);
-  return `<section class="hero ${o.type === 'christmas' ? 'xmas' : ''}">
-    <div class="hero-top"><span class="hero-ico">${oi(o.type, 18)}</span><span class="hero-kind">${t('nextUp')}</span></div>
-    <h2${longWord(occTitle(o))}>${esc(occTitle(o))}</h2>
-    <div class="hero-count${o.days > 99 ? ' long' : ''}"><b>${o.days}</b><span>${t(o.days === 1 ? 'dayLeft' : 'daysLeft')}</span></div>
-    <p class="hero-date">${esc(fdate(o.next, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))}</p>
+  const g = giftsForOcc(o), s = sums(g), n = st => g.filter(x => x.status === st).length;
+  const pas = g.length ? g.reduce((a, x) => a + Math.min(STATUSES.indexOf(x.status), 2), 0) / (g.length * 2) : -.15, off = Math.round(80 * (1 - pas));
+  const p = o.personId && person(o.personId), mot = p ? p.name : occTitle(o), sous = p ? t('type_' + o.type) : t('nextUp');
+  return `<section class="hero${g.length && n('given') === g.length ? ' offert' : ''}">
+    <div class="ruban-scene">${rubanSvg('derriere', off)}<h2 style="--n:${Math.max(4, mot.length)}">${esc(mot)}</h2>${rubanSvg('devant', off)}<img class="ciseaux" src="/img/ciseaux.webp" alt=""></div>
+    <div class="hero-info"><p><b>${esc(sous)}</b>${esc(fdate(o.next, { weekday: 'long', day: 'numeric', month: 'long' }))}</p><div class="hero-count"><b>${o.days}</b><span>${t(o.days === 1 ? 'dayLeft' : 'daysLeft')}</span></div></div>
+    <div class="etapes">${STATUSES.map(st => `<button class="${n(st) ? 'on' : ''}" data-action="filterOcc" data-id="${o.id}"><b>${n(st)}</b>${t('st_' + st)}</button>`).join('')}</div>
     <div class="hero-bud">${budgetBar(s.spent, s.planned, o.budget)}</div>
     <div class="hero-actions"><button class="btn light" data-action="filterOcc" data-id="${o.id}">${t('seeGifts')} (${g.length})</button><button class="btn ghost-light" data-action="newGift" data-occ="${o.id}">${ic('plus', 16)}${t('addGift')}</button></div>
   </section>`;
@@ -375,7 +379,7 @@ function wishItem(w) {
 let lastRoute = null;
 function render() {
   if (!state) return;
-  document.documentElement.lang = curLang();
+  document.documentElement.lang = curLang(); document.body.dataset.route = route;
   $$('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.route === route));
   $$('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
   $$('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));

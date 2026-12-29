@@ -1,0 +1,66 @@
+/* Lutin · « Le ruban » : un ruban doré s'enroule autour du prénom à mesure que les cadeaux avancent.
+   Les ciseaux arrivent quand tout est offert. Un seul rouge mène, le reste est calme. */
+@font-face{font-family:Shrikhand;src:url(/fonts/shrikhand.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Geist;src:url(/fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#fff;--bg2:#FBE9DC;--card:#fff;--ink:#3A000B;--ink2:#7A4650;--line:#EBD3D7;--blue:#D90429;--blue2:#B00020;--blue-soft:#FBE6D6;--pink:#E8A83A;--pink-ink:#8A5200;--pink-soft:#FFEFC9;--sun:#E8A83A;--sun-soft:#FFEFC9;--field:#D90429;--shadow:none;--r:0px;--r-sm:0px;--disp:Shrikhand,Georgia,serif}
+@media (prefers-color-scheme:dark){:root{--bg:#1C0308;--bg2:#38101A;--card:#1C0308;--ink:#FFF3EC;--ink2:#E0B9BC;--line:#53202B;--blue:#FF7C8C;--blue2:#FF9AA6;--blue-soft:#38101A;--pink:#E8A83A;--pink-ink:#FFCB6B;--pink-soft:#3B2608;--sun-soft:#3B2608;--shadow:none}.avatar[data-h="4"]{background:#8E0019!important}}
+body{font:16px/1.5 Geist,system-ui,sans-serif}
+h1,h2,.page-title,.sec-head h2,.form h2,.lock-box h1{font-family:var(--disp)!important;font-weight:400!important;letter-spacing:0!important;line-height:1.15!important}
+h2{font-size:28px}h3{font-family:Geist,sans-serif;font-size:18px;font-weight:700;letter-spacing:0}
+.page-title{font-size:clamp(46px,14vw,84px)!important;color:var(--blue)}
+.hello h1{font-size:clamp(34px,9vw,52px)!important}
+.small,.item-sub,.rec-sub,.bud-line,.link{font-size:15px}.eyebrow{font-size:16px}
+.brand{font:750 18px/1 Geist,sans-serif!important;letter-spacing:0}.brand img{display:none}
+.fxk-w{padding-top:.14em;margin-top:-.14em;padding-left:.06em;margin-left:-.06em}
+.ribbon{display:none}
+
+/* la scène */
+.hero{order:-2;margin:-6px -18px 0;padding:0 24px 24px!important;min-height:0!important;clip-path:none;-webkit-mask:none;mask:none;filter:none;border-radius:0;background:var(--field);display:block;overflow:hidden;transform:none!important}
+.hero::before,.hero::after{display:none}
+.ruban-scene{position:relative;height:clamp(380px,56svh,560px);margin:0 -24px}
+.ruban-scene svg{position:absolute;left:50%;top:0;height:100%;width:auto;aspect-ratio:390/560;transform:translateX(-50%);overflow:visible}
+.ruban-scene svg path{transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1);animation:derouler 1.6s cubic-bezier(.4,0,.2,1)}
+@keyframes derouler{from{stroke-dashoffset:100}}
+.ruban-scene h2{position:absolute;z-index:1;left:12px;right:12px;top:47%;transform:translateY(-50%);margin:0;text-align:center;color:#fff;white-space:nowrap;line-height:1!important;font-size:min(calc((100vw - 34px)/(var(--n)*.6)),190px)!important}
+.ruban-scene svg.devant{z-index:2;clip-path:inset(59% -100% 0 50%)}
+.ciseaux{position:absolute;z-index:3;left:-4px;bottom:-10px;width:min(56vw,230px);transform:translate(-130%,40%) scaleX(-1) rotate(30deg);transition:transform .9s cubic-bezier(.2,1,.3,1)}
+.hero.offert .ciseaux{transform:scaleX(-1)}
+.hero-info{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.hero-info p{margin:0;font-size:16px;color:#fff}.hero-info p:first-letter{text-transform:uppercase}.hero-info b{display:block;font-size:19px}
+.hero-count{flex:none;display:block!important;text-align:right}.hero-count b{font:400 56px/1 var(--disp)!important;letter-spacing:0;display:block}.hero-count span{color:#fff;font-size:15px}
+.etapes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:18px 0 6px}
+.etapes button{border-top:5px solid rgba(255,255,255,.35);min-height:58px;color:#fff;font-size:15px;text-align:left;padding-top:6px}.etapes b{display:block;font-size:19px;line-height:1.2}
+.etapes button.on{border-color:#FFD98A}
+.hero .b-s{background:#FFD98A}.hero .bud-line,.hero .bud-line .pos,.hero .bud-line .neg{color:#fff}
+.hero .btn{min-height:54px}
+body[data-route=home] .topbar{position:absolute;left:0;right:0;background:none;color:#fff}body[data-route=home] .topbar .brand,body[data-route=home] .topbar .icon-btn{color:#fff}
+body[data-route=home] .topbar .icon-btn:hover{background:rgba(0,0,0,.18)}body[data-route=home] .topbar .gd-btn{--gd-bl:#fff;--gd-bi:#fff}
+#app{position:relative}
+
+/* listes calmes */
+.card{border:0;border-top:1px solid var(--line);padding:18px 0;background:none}.stack{gap:0}
+.occ-ico,.rec-ico,.tip-ico,.empty-ico{border-radius:0}
+.pill-count,.st,.tag,.chip,.chip-check span,.seg,.seg button,.btn,.round-btn,.alert,.icon-btn,.form input:not([type=checkbox]):not([type=radio]),.form select,.form textarea,.select-inline,.mini-ev,.day,.sheet-x{border-radius:0!important}
+.btn.primary{background:#D90429;color:#fff;box-shadow:none}.btn.primary:hover{background:#B00020}.btn.light{color:#B00020}
+.stat{border:0;border-top:5px solid var(--blue);padding:12px 0 8px;background:none}.stat::before,.stat-ico{display:none}.stat b{font-family:var(--disp);font-weight:400;font-size:54px!important}.stat span:last-child{font-size:15px}
+.list{gap:0}.item{-webkit-mask:none;mask:none;border-radius:0;box-shadow:none!important;border-top:1px solid var(--line);padding:14px 0;background:none}.item-right{border-left:0;margin:0;align-items:flex-end;padding:0}
+.item-title,.rec-title,.occ-title{font-size:17px}.price{font-size:17px}.st{font-size:14px}
+.rec{border:0;border-top:1px solid var(--line);padding:14px 0;background:none}
+.avatar{border-radius:50%}
+.fab{border-radius:50%;background:#E8A83A;color:#3A000B;box-shadow:none}
+.nav-btn .ni{display:none}.nav-btn{font-size:16px;font-weight:450;color:var(--ink)}.nav-btn.active{font-weight:750}.nav-btn::before{height:5px;left:16%;right:16%;border-radius:0;background:#D90429}
+.day.sel{background:#D90429}
+#lock .lock-box img{border-radius:0}
+@media(max-width:380px){.nav-btn{font-size:15px}}
+@media (min-width:1000px){
+ #app{max-width:1360px;padding-left:36px;padding-right:36px}
+ .topbar,body[data-route=home] .topbar{position:relative;background:none;color:var(--ink);padding:14px 0}body[data-route=home] .topbar .brand,body[data-route=home] .topbar .icon-btn{color:var(--ink)}body[data-route=home] .topbar .gd-btn{--gd-bl:var(--line);--gd-bi:var(--ink)}
+ .nav{position:absolute;left:auto;right:calc(max(36px,50% - 644px) + 120px);top:0;bottom:auto;width:auto;height:66px;flex-direction:row;align-items:center;border:0;padding:0;gap:20px}
+ .nav-btn{height:44px;padding:0 4px}.nav-btn.active,.nav-btn:hover{background:none}.nav-btn::before,.nav-btn.active::before{top:auto;bottom:0;left:0;right:0;width:auto;height:4px;transform:scaleX(0)}.nav-btn.active::before{transform:scaleX(1)}
+ body[data-route=home] #view{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:26px 44px}
+ body[data-route=home] #view>*{grid-column:2!important}
+ body[data-route=home] #view>.hero{grid-column:1!important;grid-row:1/span 9;margin:0 0 0 -36px;padding:0 36px 32px!important;position:sticky;top:0}
+ .ruban-scene{height:min(64vh,640px);margin:0 -36px}.ruban-scene h2{font-size:min(calc(56vw/(var(--n)*.62)),300px)!important}.ruban-scene svg{height:112%}.ruban-scene svg.devant{display:none}
+ .ciseaux{width:340px;bottom:-60px}
+}
+@media (prefers-reduced-motion:reduce){.ruban-scene svg path,.ciseaux{animation:none;transition:none}}

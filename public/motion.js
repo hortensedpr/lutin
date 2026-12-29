@@ -1,5 +1,5 @@
 /* Lutin · animations (Web Animations API, sans dépendance, hors ligne).
-   Arrivée en cascade des cartes, étiquette du héros qui se balance sur son œillet, compteurs qui défilent,
+   Arrivée en cascade des cartes, ruban du héros (en CSS), compteurs qui défilent,
    barres de budget qui se remplissent, apparition au défilement, feuilles en cascade, boutons aimantés à la souris.
    Tout est coupé si l'appareil demande moins d'animations. */
 (function () {
@@ -72,14 +72,6 @@
   }
 
   function hero(el, d) {
-    // l'étiquette pend à son œillet : elle arrive inclinée et se balance jusqu'au repos
-    el.style.transformOrigin = '30px 50%';
-    el.animate([
-      { opacity: 0, transform: 'rotate(-7deg) translateY(-10px)' },
-      { opacity: 1, transform: 'rotate(2.2deg)', offset: .55 },
-      { transform: 'rotate(-.9deg)', offset: .8 },
-      { transform: 'none' }
-    ], { duration: 1300, delay: d, easing: 'cubic-bezier(.33,1,.68,1)', fill: 'backwards' });
     const n = el.querySelector('.hero-count b'); if (n) countUp(n, d + 250);
   }
 
@@ -111,23 +103,5 @@
     b.style.transition = 'transform .6s ' + SPRING; b.style.transform = '';
   });
 
-  // le ruban : un ruban rose qui se déroule sur toute la page d'accueil au fil du défilement
-  function ribbon(v) {
-    var old = v.querySelector('.ribbon'); if (old) old.remove();
-    if (!v.querySelector('.hero')) return;
-    var w = v.clientWidth, h = Math.max(v.scrollHeight, innerHeight);
-    var pts = [], y = 40, x = w * .85, k = 0;
-    var d = 'M ' + (w + 40) + ' 20 C ' + (w * .9) + ' 10, ' + x + ' 60, ' + x + ' ' + y;
-    while (y < h - 80) { var ny = y + 260, nx = k++ % 2 ? w * .88 : w * .1; d += ' S ' + (k % 2 ? w * .2 : w * .8) + ' ' + (y + 160) + ', ' + nx + ' ' + ny; y = ny; }
-    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('class', 'ribbon'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('width', w); svg.setAttribute('height', h); svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
-    var p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', d);
-    svg.appendChild(p); v.insertBefore(svg, v.firstChild);
-    var len = p.getTotalLength(); p.style.strokeDasharray = len; p.style.strokeDashoffset = len;
-    var upd = function () { if (!p.isConnected) return removeEventListener('scroll', upd); var r = v.getBoundingClientRect(), prog = Math.min(1, Math.max(0, (innerHeight * .9 - r.top) / (h))); p.style.strokeDashoffset = (len * (1 - Math.min(1, prog * 1.15))).toFixed(1); };
-    addEventListener('scroll', upd, { passive: true }); upd();
-  }
-  var _view = view;
-  view = function (v, changed) { _view(v, changed); if (!off()) setTimeout(function () { ribbon(v); }, 60); };
   window.LutinMotion = { view, swap, sheet };
 })();
