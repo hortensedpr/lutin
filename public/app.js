@@ -224,7 +224,7 @@ function heroCard(o) {
   const quand = o.days === 0 ? t('today') : o.days === 1 ? t('tomorrow') : `${o.days} ${t('daysLeft')}`;
   return `<section class="hero">
     <h2 class="hero-nom" style="--n:${Math.max(6, ...nom.split(/\s+/).map(w => w.length), quand.length)}">${esc(nom)}<br>${esc(quand)}</h2>
-    <button class="hero-paquet" ${m ? `data-action="editGift" data-id="${m.id}" aria-label="${esc(m.title)}"` : `data-action="newGift" data-occ="${o.id}" aria-label="${t('addGift')}"`}>${paquet(m, 'grand')}
+    <button class="hero-paquet" ${m ? `data-action="editGift" data-id="${m.id}"` : `data-action="newGift" data-occ="${o.id}"`}>${paquet(m, 'grand')}
       <span class="etq">${m ? `${esc(m.title)}<small>${[q && !p ? esc(q.name) : '', m.price ? money(m.price) : '', esc(fdate(o.next, { day: 'numeric', month: 'long' }))].filter(Boolean).join(', ')}</small>` : `${t('addIdea')}<small>${esc(fdate(o.next, { day: 'numeric', month: 'long' }))}</small>`}</span></button>
     ${m ? `<div class="etapes" role="group" aria-label="${t('changeStatus')}">${STATUSES.map(st => `<button data-action="setStatus" data-id="${m.id}" data-st="${st}" aria-pressed="${m.status === st}">${t('st_' + st)}</button>`).join('')}</div>` : ''}
     ${g.length > 1 ? `<div class="rayon">${g.map(x => `<button data-action="heroGift" data-id="${x.id}" aria-pressed="${x === m}" aria-label="${esc(x.title)}">${paquet(x)}</button>`).join('')}</div>` : ''}
@@ -250,7 +250,7 @@ function giftItem(g, showOcc = false) {
     <div class="item-main"><div class="item-title">${esc(g.title)}</div>
       <div class="item-sub">${p ? esc(p.name) : t('forMe')}${o ? ' · ' + esc(occTitle(o)) : ''}${link ? ` · <a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${t('link')} ↗</a>` : ''}</div></div>
     <div class="item-right">${g.price ? `<div class="price">${money(g.price)}</div>` : ''}
-      <button class="st st-${g.status}${stamped === g.id ? ' stamp' : ''}" data-action="cycleStatus" data-id="${g.id}" aria-label="${t('changeStatus')}">${ic(ST_I[g.status], 14)}${t('st_' + g.status)}</button></div>
+      <button class="st st-${g.status}${stamped === g.id ? ' stamp' : ''}" data-action="cycleStatus" data-id="${g.id}" aria-label="${t('st_' + g.status)}, ${t('changeStatus')}">${ic(ST_I[g.status], 14)}${t('st_' + g.status)}</button></div>
   </div>`;
 }
 function historyList(gifts) {

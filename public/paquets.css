@@ -76,3 +76,9 @@ h1,h2,.brand span{font-stretch:125%;font-weight:900;letter-spacing:-.03em}h2{fon
 .p-given.grand{overflow:visible}.etapes,.rayon{position:relative;z-index:2}
 @media(min-width:1000px){.p-given.grand{transform:scale(.84)}.p-given.grand .g{transform:translate(-19%,24%) rotate(-24deg)}.p-given.grand .d{transform:translate(21%,25%) rotate(22deg)}.p-given.grand .soie{margin-top:-20%}.hero .etapes,.hero .bud-line{position:relative;z-index:2}}
 @media(max-width:600px){.occ-row .occ-main{padding-left:14px}}
+/* lisibilité, zones à toucher, petits téléphones */
+.pos{color:#066B47!important}.link{min-height:44px}.round-btn{width:46px;height:46px}.brand{min-height:44px}.st{min-height:42px}.icon-btn{min-width:44px;min-height:44px}
+@media(prefers-color-scheme:dark){:root{--blue:#99A0FF;--blue2:#B4B9FF}.pos{color:#5BE0AC!important}.btn.primary,.round-btn:hover,.chip-check input:checked+span,.day.sel,.day.sel span,.day.today span{color:#0F1140!important}.hero .pos{color:var(--ink)!important}}
+@media(max-width:380px){.nav{right:80px;padding:0 4px}.nav-btn{font-size:12.5px;font-stretch:80%}.fab{width:58px;height:58px;right:12px}.cal-head h2{font-size:19px}}
+@media(max-width:999px) and (max-height:760px){.hero-paquet{width:min(100%,38svh)}.hero h2.hero-nom{font-size:min(calc((100vw - 44px)/(var(--n)*.78)),40px)!important}.etapes{margin-top:8px}}
+.nav-btn,.etapes button{font-stretch:84%}html:not([lang=fr]):not([lang=en]) .nav-btn{font-stretch:70%}html:not([lang=fr]):not([lang=en]) .etapes button{font-stretch:75%;padding:0 4px}
