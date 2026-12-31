@@ -13,7 +13,7 @@
 .rl-g{display:flex;align-items:center;gap:10px;min-height:52px;border-top:2px solid currentColor;font-weight:700;font-size:17px}.rl-g>button:first-child{flex:1;min-width:0;min-height:48px;text-align:left;color:inherit;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rl-g>span{white-space:nowrap;font-weight:500}
 .rl-g .et{min-height:44px;min-width:92px;padding:0 12px;border-radius:22px;background:#17195E;color:#fff;font-weight:700;font-size:15px;transition:transform .16s}.rl-g .et:active{transform:scale(.95)}.rl-g .et.frais{animation:rl-pose .5s cubic-bezier(.3,1.5,.5,1)}@keyframes rl-pose{from{transform:scale(1.35) rotate(-6deg)}}
 .rl-b{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.rl-b button{min-height:50px;border-radius:25px;padding:0 20px;background:#17195E;color:#fff;font-weight:750;font-size:16px;white-space:nowrap}.rl-b button+button{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
-.rl-t{position:absolute;right:18px;bottom:10px;margin:0!important;font-weight:900;font-stretch:115%;font-size:min(96px,26vw)!important;line-height:.8!important;letter-spacing:-.06em;pointer-events:none}
+.rl-t{position:absolute;right:18px;bottom:22px;margin:0!important;font-weight:900;font-stretch:115%;font-size:min(96px,26vw)!important;line-height:.8!important;letter-spacing:-.06em;pointer-events:none}
 .rl-v{font-size:17px;font-weight:600;margin:0;max-width:30ch;line-height:1.4}
 @media(min-width:1000px){
  #rouleaux{margin:0;--mv-top:12px;--mv-h:calc(100svh - 24px);--mv-min:560px}#rouleaux .mv-st{border-radius:26px}
