@@ -22,6 +22,6 @@ await Promise.all([
 
 cpSync('node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2', 'dist/fonts/archivo.woff2');
 
-for (const f of ['app.js', 'icons.js', 'motion.js', 'fx-kit.js', 'guide.js', 'i18n.js', 'catalog.js', 'card.js', 'sw.js', 'styles.css', 'paquets.css'])
+for (const f of ['app.js', 'mouv.js', 'papier.js', 'mouv.css', 'papier.css', 'icons.js', 'motion.js', 'fx-kit.js', 'guide.js', 'i18n.js', 'catalog.js', 'card.js', 'sw.js', 'styles.css', 'paquets.css'])
   buildSync({ entryPoints: ['public/' + f], outfile: 'dist/' + f, minify: true, target: f.endsWith('.css') ? undefined : 'es2020', allowOverwrite: true, logLevel: 'error' });
 console.log('Lutin build OK');

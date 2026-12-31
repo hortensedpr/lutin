@@ -1,0 +1,9 @@
+/* Mouv : socle commun des scènes (voir mouv.js). */
+.mv{position:relative}
+.mv-st{position:relative;width:100%;height:var(--mv-h,100svh);min-height:var(--mv-min,560px);overflow:hidden;isolation:isolate}
+.mv-y>.mv-st{position:sticky;top:var(--mv-top,0px)}
+.mv-st *{box-sizing:border-box}
+.mv-sc{position:absolute;inset:0;z-index:20;overflow:auto hidden;scrollbar-width:none;touch-action:pan-x pan-y;cursor:grab;outline-offset:-5px;overscroll-behavior-x:contain;-webkit-user-select:none;user-select:none}
+.mv-sc:active{cursor:grabbing}.mv-sc::-webkit-scrollbar{display:none}.mv-sc>i{display:block;height:1px}
+.mv-sur{position:absolute;z-index:30;pointer-events:none}.mv-sur a,.mv-sur button,.mv-sur input,.mv-sur label{pointer-events:auto}
+.mv-im{display:block;width:100%;height:100%;object-fit:cover}

@@ -1,0 +1,27 @@
+/* Lutin · le papier qui se déroule : un rouleau par occasion, on défile et chacun s'ouvre (voir papier.js). */
+#rouleaux{margin:0 -18px;--mv-top:calc(58px + var(--safe-t));--mv-h:calc(100svh - 58px - 84px - var(--safe-t) - var(--safe-b));--mv-min:470px;z-index:1}
+#view>#rouleaux{z-index:2}
+.rl{position:absolute;left:0;right:0;top:0;will-change:transform}
+.rl>button{position:absolute;left:0;top:0;width:100%;height:var(--c,60px);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;z-index:2;text-align:left;color:inherit;background:var(--p);border-radius:0;overflow:hidden}
+.rl>button::before{content:"";position:absolute;inset:0;opacity:.16;background:repeating-linear-gradient(currentColor 0 3px,transparent 3px 15px);background-position-y:var(--r,0)}
+.rl>button::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.34),rgba(255,255,255,.06) 22%,rgba(0,0,0,0) 46%,rgba(0,0,0,.3) 92%,rgba(0,0,0,.42))}
+.rl>button:focus-visible{outline:4px solid #2B45F2;outline-offset:-4px}
+.rl>button b{position:relative;z-index:1;font-size:27px;font-stretch:115%;font-weight:900;letter-spacing:-.035em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}.rl>button span{position:relative;z-index:1;font-weight:700;font-size:16px;white-space:nowrap}
+.rl-p{position:absolute;left:0;right:0;top:var(--c,60px);overflow:hidden;background:var(--p);visibility:hidden}.rl-p::after{content:"";position:absolute;left:0;right:0;top:0;height:20px;background:linear-gradient(rgba(0,0,0,.28),transparent)}
+.rl-i{position:absolute;left:0;right:0;top:0;height:var(--o);padding:16px 20px}
+.rl-i>div:first-child p{font-weight:800;font-size:19px;line-height:1.2;margin:0 0 10px;text-wrap:balance}
+.rl-g{display:flex;align-items:center;gap:10px;min-height:52px;border-top:2px solid currentColor;font-weight:700;font-size:17px}.rl-g>button:first-child{flex:1;min-width:0;min-height:48px;text-align:left;color:inherit;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rl-g>span{white-space:nowrap;font-weight:500}
+.rl-g .et{min-height:44px;min-width:92px;padding:0 12px;border-radius:22px;background:#17195E;color:#fff;font-weight:700;font-size:15px;transition:transform .16s}.rl-g .et:active{transform:scale(.95)}.rl-g .et.frais{animation:rl-pose .5s cubic-bezier(.3,1.5,.5,1)}@keyframes rl-pose{from{transform:scale(1.35) rotate(-6deg)}}
+.rl-b{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.rl-b button{min-height:50px;border-radius:25px;padding:0 20px;background:#17195E;color:#fff;font-weight:750;font-size:16px;white-space:nowrap}.rl-b button+button{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.rl-t{position:absolute;right:18px;bottom:10px;margin:0!important;font-weight:900;font-stretch:115%;font-size:min(96px,26vw)!important;line-height:.8!important;letter-spacing:-.06em;pointer-events:none}
+.rl-v{font-size:17px;font-weight:600;margin:0;max-width:30ch;line-height:1.4}
+@media(min-width:1000px){
+ #rouleaux{margin:0;--mv-top:12px;--mv-h:calc(100svh - 24px);--mv-min:560px}#rouleaux .mv-st{border-radius:26px}
+ .rl>button{padding:0 34px}.rl>button b{font-size:36px}.rl>button span{font-size:18px}
+ .rl-i{padding:26px 34px;display:grid;grid-template-columns:1fr 1.6fr;gap:40px}.rl-i>div:first-child p{font-size:26px}.rl-t{position:static;font-size:min(130px,10vw)!important;margin:22px 0 0 -5px!important}.rl-g{font-size:20px;min-height:60px}
+}
+#view>#rouleaux{grid-column:1/-1!important}
+@media(max-width:999px){#rouleaux{--mv-h:calc(100svh - 58px - 84px - 38px - var(--safe-t) - var(--safe-b));--mv-min:430px}}
+@media(max-width:999px) and (max-height:760px){.rl-t{font-size:56px!important;bottom:6px}.rl-i{padding-top:10px}.rl-g{min-height:48px}.rl-b{margin-top:8px}}
+@media(max-width:999px) and (max-height:700px){.rl-t{display:none}}
+@media(min-width:1000px){#rouleaux{--mv-top:72px;--mv-h:calc(100svh - 92px)}}

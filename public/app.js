@@ -218,6 +218,15 @@ function paquet(g, k = 'mini') {
     : k === 'grand' ? `<span class="soie">${esc(g.title)}</span><span class="moitie g">${im(papier(g))}</span><span class="moitie d">${im(papier(g))}</span>` : `<span class="soie">✓</span>`;
   return `<span class="paquet ${k} p-${st}${g && stamped === g.id ? ' frais' : ''}" aria-hidden="true">${c}</span>`;
 }
+// Un rouleau : à qui, quand, les cadeaux et leur étape, le total prévu.
+let apres = null;
+function rouleau(o) {
+  const g = [...giftsForOcc(o)].sort((a, b) => STATUSES.indexOf(a.status) - STATUSES.indexOf(b.status)), s = sums(g), p = o.personId && person(o.personId), tot = s.spent + s.planned;
+  const act = o.virtual ? `data-action="openPerson" data-id="${o.personId}"` : `data-action="editOcc" data-id="${o.id}"`;
+  return { nom: p ? p.name : occTitle(o), quand: countdown(o.days), corps: `<div><p>${esc(p ? occTitle(o) + ', ' : '')}${esc(fdate(o.next, { day: 'numeric', month: 'long' }))}</p><p class="rl-t">${tot ? esc(money(tot).replace(/[,.]00/, '')) : o.days > 1 ? o.days + ' ' + t('daysLeft')[0] : ''}</p></div>
+    <div>${g.slice(0, 2).map(x => `<div class="rl-g"><button type="button" data-action="editGift" data-id="${x.id}">${esc(x.title)}</button>${x.price ? `<span>${money(x.price)}</span>` : ''}<button type="button" class="et${stamped === x.id ? ' frais' : ''}" data-action="cycleStatus" data-id="${x.id}" aria-label="${t('st_' + x.status)}, ${t('changeStatus')}">${t('st_' + x.status)}</button></div>`).join('')}
+    <div class="rl-b"><button type="button" data-action="newGift" data-occ="${o.id}">${t('addIdea')}</button>${g.length ? `<button type="button" data-action="filterOcc" data-id="${o.id}">${t('seeAll')} (${g.length})</button>` : `<button type="button" ${act}>${t('edit')}</button>`}</div></div>` };
+}
 function heroCard(o) {
   const g = [...giftsForOcc(o)].sort((a, b) => STATUSES.indexOf(a.status) - STATUSES.indexOf(b.status)), s = sums(g);
   const m = g.find(x => x.id === ui.heroGift) || g[0], p = o.personId && person(o.personId), nom = p ? p.name : occTitle(o), q = m && person(m.personId);
@@ -271,15 +280,15 @@ const VIEWS = {
     const xmas = up.find(o => o.type === 'christmas');
     const hero = xmas && xmas.days <= 60 ? xmas : up[0];
     let h = `<section class="hello"><p class="eyebrow">${esc(fdate(new Date(), { weekday: 'long', day: 'numeric', month: 'long' }))}</p><h1>${state.me.name ? esc(t('helloName', { name: state.me.name })) : t('hello')}</h1></section>`;
-    if (hero) h += heroCard(hero);
-    for (const a of up.filter(o => o.days <= (o.remind ?? state.settings.remindDays) && giftsForOcc(o).length === 0))
-      h += `<button class="alert" data-action="newGift" data-occ="${a.id}">${ic('bell', 18)}<span>${esc(t('alertNoGift', { occ: occTitle(a), when: countdown(a.days) }))}</span><b>${t('addIdea')}</b></button>`;
+    const file = [hero, ...up.filter(o => o !== hero)].filter(Boolean).sort((x, y) => x.days - y.days).slice(0, 6);
+    if (file.length) h += `<section id="rouleaux" style="height:${($('#rouleaux') || {}).offsetHeight || 0}px" aria-label="${esc(t('upcoming'))}"></section>`;
+    apres = () => file.length && Papier.pose($('#rouleaux'), file.map(rouleau));
     const c = { idea: 0, bought: 0, wrapped: 0 };
     state.gifts.forEach(g => { if (g.status in c) c[g.status]++; });
     h += `<section class="grid3">${['idea', 'bought', 'wrapped'].map(s => `<button class="stat" data-action="go" data-route="gifts">${paquet({ status: s, personId: s })}<b>${c[s]}</b><span>${t('st_' + s + '_pl')}</span></button>`).join('')}</section>`;
     h += yearBudgetCard();
-    h += `<section><div class="sec-head"><h2>${t('upcoming')}</h2><button class="link" data-action="go" data-route="calendar">${t('seeAll')}</button></div>
-      <div class="stack">${up.length ? up.slice(0, 4).map(occRow).join('') : empty(ic('calendar-days', 30), t('noOccasions'))}</div></section>`;
+    if (!up.length || occ.length > 6) h += `<section><div class="sec-head"><h2>${t('upcoming')}</h2><button class="link" data-action="go" data-route="calendar">${t('seeAll')}</button></div>
+      <div class="stack">${up.length ? up.slice().sort((x, y) => x.days - y.days).slice(6, 10).map(occRow).join('') : empty(ic('calendar-days', 30), t('noOccasions'))}</div></section>`;
     const nb = up.find(o => o.personId && person(o.personId));
     const target = nb ? person(nb.personId) : state.people[0];
     if (target) {
@@ -394,7 +403,7 @@ function render() {
   $$('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
   $$('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
   const v = $('#view');
-  v.innerHTML = VIEWS[route]();
+  apres = null; v.innerHTML = VIEWS[route](); if (apres) apres();
   stamped = null;
   const changed = lastRoute !== route;
   if (changed) { window.scrollTo(0, 0); lastRoute = route; }
