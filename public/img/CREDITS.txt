@@ -1,2 +1,1 @@
-Paquets et papiers : dessines pour Lutin.
-Police Archivo : SIL Open Font License.
+Boites et rubans : modelises et rendus pour Lutin. Polices Caprasimo et Figtree : SIL Open Font License.

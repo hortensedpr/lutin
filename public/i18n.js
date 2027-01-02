@@ -1,6 +1,7 @@
 /* Traductions : fr, en, es, de, pt */
 const I18N = {
 fr: {
+inDaysLong:'dans {n} jours',onDate:'le {d}',noIdeaYet:'Pas encore d’idée',nextOne:'Ensuite, {n}',prevOne:'Avant, {n}',
 guide:'Comment ça marche, et l\'installer',
 nav_home:'Accueil',nav_gifts:'Cadeaux',nav_calendar:'Agenda',nav_people:'Proches',nav_wishes:'Envies',offline:'Hors ligne',settings:'Réglages',
 saveError:'Impossible d\'enregistrer (stockage plein ?)',today:'Aujourd\'hui',tomorrow:'Demain',daysAgo:'il y a {n} j',inDays:'dans {n} j',
@@ -29,6 +30,7 @@ pinExplain:'4 à 8 chiffres. Sans ce code, les données ne peuvent pas être ré
 welcome:'Bienvenue sur Lutin',welcomeText:'Tes cadeaux de Noël et de toute l\'année, au même endroit.',xmasBudget:'Budget Noël',ob1:'Les anniversaires et fêtes te sont rappelés à temps',ob2:'Ton budget est suivi, cadeau par cadeau',ob3:'Listes d\'envies à partager et idées sur mesure',ob4:'Tout reste sur ton téléphone, même hors ligne',start:'C\'est parti',importHelp:'Demande à tes proches de t\'envoyer le lien de leur liste depuis leur appli Lutin. En ouvrant le lien, tu pourras l\'importer en un geste.'
 },
 en: {
+inDaysLong:'in {n} days',onDate:'{d}',noIdeaYet:'No idea yet',nextOne:'Next, {n}',prevOne:'Before, {n}',
 guide:'How it works, and install it',
 nav_home:'Home',nav_gifts:'Gifts',nav_calendar:'Calendar',nav_people:'People',nav_wishes:'Wishlists',offline:'Offline',settings:'Settings',
 saveError:'Could not save (storage full?)',today:'Today',tomorrow:'Tomorrow',daysAgo:'{n}d ago',inDays:'in {n}d',
@@ -57,6 +59,7 @@ pinExplain:'4 to 8 digits. Without it your data cannot be recovered, so export a
 welcome:'Welcome to Lutin',welcomeText:'Your Christmas gifts and every other occasion, all in one place.',xmasBudget:'Christmas budget',ob1:'Birthdays and holidays are flagged in good time',ob2:'Your budget is tracked, gift by gift',ob3:'Shareable wishlists and tailored ideas',ob4:'Everything stays on your phone, even offline',start:'Let\'s go',importHelp:'Ask your people to send you their list link from their Lutin app. Opening the link lets you import it in one tap.'
 },
 es: {
+inDaysLong:'en {n} días',onDate:'el {d}',noIdeaYet:'Aún sin ideas',nextOne:'Después, {n}',prevOne:'Antes, {n}',
 guide:'Cómo funciona e instalarla',
 nav_home:'Inicio',nav_gifts:'Regalos',nav_calendar:'Agenda',nav_people:'Personas',nav_wishes:'Deseos',offline:'Sin conexión',settings:'Ajustes',
 saveError:'No se pudo guardar (¿almacenamiento lleno?)',today:'Hoy',tomorrow:'Mañana',daysAgo:'hace {n} d',inDays:'en {n} d',
@@ -85,6 +88,7 @@ pinExplain:'De 4 a 8 cifras. Sin él no se pueden recuperar los datos: exporta u
 welcome:'Bienvenido a Lutin',welcomeText:'Tus regalos de Navidad y de todo el año, en un solo lugar.',xmasBudget:'Presupuesto Navidad',ob1:'Te recordamos cumpleaños y fiestas a tiempo',ob2:'Tu presupuesto, controlado regalo a regalo',ob3:'Listas de deseos para compartir e ideas a medida',ob4:'Todo se queda en tu móvil, incluso sin conexión',start:'Empezar',importHelp:'Pide a tus seres queridos que te envíen el enlace de su lista desde su app Lutin. Al abrirlo podrás importarla con un toque.'
 },
 de: {
+inDaysLong:'in {n} Tagen',onDate:'am {d}',noIdeaYet:'Noch keine Idee',nextOne:'Danach {n}',prevOne:'Davor {n}',
 guide:'So funktioniert es, und installieren',
 nav_home:'Start',nav_gifts:'Geschenke',nav_calendar:'Kalender',nav_people:'Personen',nav_wishes:'Wünsche',offline:'Offline',settings:'Einstellungen',
 saveError:'Speichern fehlgeschlagen (Speicher voll?)',today:'Heute',tomorrow:'Morgen',daysAgo:'vor {n} T.',inDays:'in {n} T.',
@@ -113,6 +117,7 @@ pinExplain:'4 bis 8 Ziffern. Ohne Code sind die Daten nicht wiederherstellbar: e
 welcome:'Willkommen bei Lutin',welcomeText:'Deine Weihnachtsgeschenke und alle Anlässe des Jahres an einem Ort.',xmasBudget:'Weihnachtsbudget',ob1:'Rechtzeitige Erinnerung an Geburtstage und Feste',ob2:'Budget im Blick, Geschenk für Geschenk',ob3:'Teilbare Wunschlisten und passende Ideen',ob4:'Alles bleibt auf deinem Handy, auch offline',start:'Los geht\'s',importHelp:'Bitte deine Liebsten, dir den Link ihrer Liste aus ihrer Lutin-App zu schicken. Beim Öffnen kannst du sie mit einem Tipp importieren.'
 },
 pt: {
+inDaysLong:'em {n} dias',onDate:'{d}',noIdeaYet:'Ainda sem ideias',nextOne:'Depois, {n}',prevOne:'Antes, {n}',
 guide:'Como funciona e como instalar',
 nav_home:'Início',nav_gifts:'Presentes',nav_calendar:'Agenda',nav_people:'Pessoas',nav_wishes:'Desejos',offline:'Offline',settings:'Ajustes',
 saveError:'Não foi possível salvar (armazenamento cheio?)',today:'Hoje',tomorrow:'Amanhã',daysAgo:'há {n} d',inDays:'em {n} d',

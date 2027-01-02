@@ -6,7 +6,7 @@
 <title>Lutin · Cadeaux & occasions</title>
 <meta property="og:type" content="website"><meta property="og:title" content="Lutin · Cadeaux &amp; occasions"><meta property="og:description" content="Gère tes cadeaux de Noël et toute l&#x27;année : occasions, budget, listes d&#x27;envies, idées et historique. Fonctionne hors ligne."><meta property="og:url" content="https://lutin-cadeaux.vercel.app/"><meta property="og:image" content="https://lutin-cadeaux.vercel.app/apercu.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Gère tes cadeaux de Noël et toute l'année : occasions, budget, listes d'envies, idées et historique. Fonctionne hors ligne.">
-<meta name="theme-color" content="#EDEBFB">
+<meta name="theme-color" content="#FF8FB1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -14,9 +14,9 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" href="/icons/favicon.png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
-<link rel="stylesheet" href="/paquets.css">
+<link rel="stylesheet" href="/chacun.css">
 <link rel="stylesheet" href="/guide.css">
 <script src="/guide.js" defer></script>
 </head>
@@ -28,6 +28,7 @@
       <img src="/icons/icon-192.png" alt="" width="30" height="30"><span>Lutin</span>
     </button>
     <div class="top-actions">
+      <button class="bud" id="bud" data-action="openSettings"></button>
       <span class="offline-badge" id="offline" hidden data-i18n="offline">Hors ligne</span>
       <button class="icon-btn" data-action="openSettings" data-i18n-aria="settings" aria-label="Réglages">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.5 7.5 0 0 0-1.7-1L15 3.5h-4L10.6 6a7.5 7.5 0 0 0-1.7 1l-2.4-1-2 3.4L4.6 11a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.5 7.5 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.5 7.5 0 0 0 1.7-1l2.4 1 2-3.4-2.2-1.6ZM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7Z"/></svg>
@@ -53,7 +54,8 @@
 <script src="/catalog.js"></script>
 <script src="/card.js"></script>
 <script src="/motion.js"></script>
-<script src="/fx-kit.js" data-root="#view" data-split=".page-title" data-reveal=".rec, .person-row" data-accent="#FF5FA2"></script>
+<script src="/scene.js"></script>
+<script src="/fx-kit.js" data-root="#view" data-split=".page-title" data-reveal=".rec, .person-row" data-accent="#4A0616"></script>
 <script src="/app.js"></script>
 </body>
 </html>

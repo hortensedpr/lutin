@@ -20,7 +20,7 @@ const KEY = 'lutin.data', LOCKKEY = 'lutin.lock', LANGKEY = 'lutin.lang';
 const te = new TextEncoder(), td = new TextDecoder();
 
 let stamped = null, state = null, cryptoKey = null, route = 'home', deferredInstall = null, hiddenAt = 0, failedTries = 0;
-const ui = { giftsTab: 'active', giftOcc: 'all', wishTab: 'mine', calY: null, calM: null, calSel: null, recSeed: 0, histPerson: '' };
+const ui = { heroG: {}, sceneId: null, giftsTab: 'active', giftOcc: 'all', wishTab: 'mine', calY: null, calM: null, calSel: null, recSeed: 0, histPerson: '' };
 
 /* ---------- i18n ---------- */
 function detectLang() { const l = (navigator.language || 'en').slice(0, 2).toLowerCase(); return LANGS[l] ? l : 'en'; }
@@ -130,7 +130,7 @@ function similar(a, b) {
 }
 function initials(n) { return String(n || '?').trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase(); }
 function hue(s) { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; }
-function avatar(p, size = '') { return `<span class="avatar ${size}" data-h="${hue(p.name) % 6}">${esc(initials(p.name))}</span>`; }
+function avatar(p, size = '') { return `<span class="avatar ${size}" data-m="${mondeP(p.id)}">${esc(initials(p.name))}</span>`; }
 function person(id) { return state.people.find(p => p.id === id); }
 function empty(ico, msg, cta = '') { return `<div class="empty"><div class="empty-ico">${ico}</div><p>${msg}</p>${cta}</div>`; }
 function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2600); }
@@ -198,8 +198,8 @@ function segmented(key, opts) {
 function occRow(o) {
   const g = giftsForOcc(o), s = sums(g);
   const act = o.virtual ? `data-action="openPerson" data-id="${o.personId}"` : `data-action="editOcc" data-id="${o.id}"`;
-  return `<div class="card occ-row" ${act} role="button" tabindex="0">
-    <div class="occ-paquets">${(g.length ? g.slice(0, 2) : [null]).map(x => paquet(x)).join('')}</div>
+  return `<div class="card occ-row m${mondeO(o)}" ${act} role="button" tabindex="0">
+    ${paquet(g[0], g[0]?.personId ? undefined : mondeO(o))}
     <div class="occ-main"><div class="occ-title">${esc(occTitle(o))}</div><div class="muted small">${esc(fdate(o.next, { weekday: 'short', day: 'numeric', month: 'long' }))} · ${g.length} ${t(g.length > 1 ? 'giftsLc' : 'giftLc')}</div>
     ${o.budget || g.length ? budgetBar(s.spent, s.planned, o.budget) : ''}</div>
     <div class="pill-count ${o.days <= 7 ? 'hot' : ''}">${esc(countdown(o.days))}</div>
@@ -207,39 +207,78 @@ function occRow(o) {
 }
 // Un mot long (« Anniversaire ») doit tenir sur une ligne : le titre rétrécit au lieu de couper le mot
 function longWord(s) { const n = Math.max(...String(s).split(/[\s-]+/).map(w => w.length)); return n > 13 ? ' class="mot-xl"' : n > 8 ? ' class="mot-l"' : ''; }
-// Les paquets : une idée est un contour vide, un achat une boîte en carton, puis le papier et le nœud, enfin le paquet ouvert.
-// Chaque proche garde toujours le même papier.
-const PAPIERS = ['raye', 'pois', 'vichy', 'fleurs'];
-const papier = g => PAPIERS[g.personId ? Math.max(0, state.people.findIndex(p => p.id === g.personId)) % 4 : 0];
-function paquet(g, k = 'mini') {
-  const st = g ? g.status : 'idea', im = n => `<img src="/img/paquet-${n}.webp" alt="">`;
-  const c = st === 'idea' ? `<span class="vide">${g && k === 'grand' ? esc(g.title) : '?'}</span>`
-    : st === 'bought' ? im('carton') : st === 'wrapped' ? `<span class="moitie g">${im(papier(g))}</span><span class="moitie d">${im(papier(g))}</span>`
-    : k === 'grand' ? `<span class="soie">${esc(g.title)}</span><span class="moitie g">${im(papier(g))}</span><span class="moitie d">${im(papier(g))}</span>` : `<span class="soie">✓</span>`;
-  return `<span class="paquet ${k} p-${st}${g && stamped === g.id ? ' frais' : ''}" aria-hidden="true">${c}</span>`;
+// Chaque proche a son monde : une couleur et une forme de boîte, les mêmes partout. Les fêtes sans destinataire ont le leur.
+const MONDE_OCC = { christmas: 3, mothers: 0, fathers: 1, valentine: 0, wedding: 4, anniversary: 2, graduation: 5, housewarming: 5, baby: 1, other: 2 };
+const mondeP = id => { const i = state.people.findIndex(p => p.id === id); return i < 0 ? 3 : i % 6; };
+const mondeO = o => o.personId && person(o.personId) ? mondeP(o.personId) : MONDE_OCC[o.type] ?? 2;
+const IMG_ST = { idea: 'idee', bought: 'achete', wrapped: 'emballe', given: 'offert' };
+const boite = (m, st) => `/img/b${m}-${IMG_ST[st] || 'idee'}.webp`;
+function paquet(g, m) {
+  m ??= g?.personId ? mondeP(g.personId) : 3;
+  return `<span class="boite${g && stamped === g.id ? ' frais' : ''}" aria-hidden="true"><img src="${boite(m, g ? g.status : 'idea')}" alt="" loading="lazy"></span>`;
 }
-function heroCard(o) {
-  const g = [...giftsForOcc(o)].sort((a, b) => STATUSES.indexOf(a.status) - STATUSES.indexOf(b.status)), s = sums(g);
-  const m = g.find(x => x.id === ui.heroGift) || g[0], p = o.personId && person(o.personId), nom = p ? p.name : occTitle(o), q = m && person(m.personId);
-  const quand = o.days === 0 ? t('today') : o.days === 1 ? t('tomorrow') : `${o.days} ${t('daysLeft')}`;
-  return `<section class="hero">
-    <h2 class="hero-nom" style="--n:${Math.max(6, ...nom.split(/\s+/).map(w => w.length), quand.length)}">${esc(nom)}<br>${esc(quand)}</h2>
-    <button class="hero-paquet" ${m ? `data-action="editGift" data-id="${m.id}"` : `data-action="newGift" data-occ="${o.id}"`}>${paquet(m, 'grand')}
-      <span class="etq">${m ? `${esc(m.title)}<small>${[q && !p ? esc(q.name) : '', m.price ? money(m.price) : '', esc(fdate(o.next, { day: 'numeric', month: 'long' }))].filter(Boolean).join(', ')}</small>` : `${t('addIdea')}<small>${esc(fdate(o.next, { day: 'numeric', month: 'long' }))}</small>`}</span></button>
-    ${m ? `<div class="etapes" role="group" aria-label="${t('changeStatus')}">${STATUSES.map(st => `<button data-action="setStatus" data-id="${m.id}" data-st="${st}" aria-pressed="${m.status === st}">${t('st_' + st)}</button>`).join('')}</div>` : ''}
-    ${g.length > 1 ? `<div class="rayon">${g.map(x => `<button data-action="heroGift" data-id="${x.id}" aria-pressed="${x === m}" aria-label="${esc(x.title)}">${paquet(x)}</button>`).join('')}</div>` : ''}
-    ${o.budget || g.length ? budgetBar(s.spent, s.planned, o.budget) : ''}
-    <div class="hero-actions"><button class="btn primary" data-action="filterOcc" data-id="${o.id}">${t('seeGifts')} (${g.length})</button><button class="btn ghost" data-action="newGift" data-occ="${o.id}">${t('addGift')}</button></div>
-  </section>`;
+const dansJ = n => n === 0 ? t('today') : n === 1 ? t('tomorrow') : t('inDaysLong', { n });
+
+/* ---------- la scène d'accueil (voir scene.js) ---------- */
+function sceneOccs() { return allOccasions().filter(o => o.days >= 0).slice(0, 14); }
+function sceneGift(o) {
+  const g = [...giftsForOcc(o)].sort((a, b) => STATUSES.indexOf(b.status) - STATUSES.indexOf(a.status));
+  return { g, m: g.find(x => x.id === ui.heroG[o.id]) || g.find(x => x.status !== 'given') || g[0] };
 }
-function yearBudgetCard() {
+const sceneNom = o => o.personId && person(o.personId) ? person(o.personId).name : occTitle(o);
+// si un cadeau de Noël est pour quelqu'un, sa boîte prend la couleur de cette personne
+const sceneImg = (o, m) => boite(!o.personId && m?.personId ? mondeP(m.personId) : mondeO(o), m ? m.status : 'idea');
+function sceneBas(L, k) {
+  const o = L[k], { g, m } = sceneGift(o), q = m && !o.personId && person(m.personId), p = o.personId && person(o.personId), av = L[k - 1], ap = L[k + 1];
+  const fl = (d, o2) => `<button class="s-fl" data-action="sceneVa" data-k="${k + d}" ${o2 ? `aria-label="${esc(t(d > 0 ? 'nextOne' : 'prevOne', { n: sceneNom(o2) }))}"` : 'disabled aria-hidden="true"'}><span>${o2 ? esc(t(d > 0 ? 'nextOne' : 'prevOne', { n: sceneNom(o2) })) : ''}</span><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d > 0 ? 'M5 15l7-7 7 7' : 'M5 9l7 7 7-7'}"/></svg></button>`;
+  return `<div class="s-panneau">${m ? `<button class="s-titre" data-action="editGift" data-id="${m.id}"><span>${esc(m.title)}${q ? `<small>${esc(q.name)}</small>` : ''}</span>${m.price ? `<b>${money(m.price)}</b>` : ''}</button>
+    <div class="s-etapes" role="group" aria-label="${t('changeStatus')}">${STATUSES.map(st => `<button data-action="setStatus" data-id="${m.id}" data-st="${st}" aria-pressed="${m.status === st}">${t('st_' + st)}</button>`).join('')}</div>`
+    : `<p class="s-titre"><span>${t('noIdeaYet')}</span></p><div class="s-deux"><button class="btn primary" data-action="newGift" data-occ="${o.id}">${t('addIdea')}</button></div>`}
+    <div class="s-rang${m ? '' : ' vide'}"><div class="s-minis">${g.map(x => `<button data-action="heroGift" data-occ="${o.id}" data-id="${x.id}" aria-pressed="${x === m}" aria-label="${esc(x.title)}, ${t('st_' + x.status)}"><img src="${sceneImg(o, x)}" alt=""></button>`).join('')}${m ? `<button class="s-plus" data-action="newGift" data-occ="${o.id}" aria-label="${t('addIdea')}">+</button>` : ''}</div></div></div>
+    ${ap || av ? `<div class="s-nav">${fl(1, ap)}${fl(-1, av)}</div>` : ''}`;
+}
+function sceneListe() {
+  const L = sceneOccs(); if (!L.length) return { L, k: 0 };
+  const k = Math.max(0, L.findIndex(o => o.id === ui.sceneId)); ui.sceneId = L[k].id; return { L, k };
+}
+function sceneLiens(o) {
+  const p = o.personId && person(o.personId);
+  return (p ? `<button data-action="openPerson" data-id="${p.id}">${esc(t('ideasFor', { name: p.name }))}</button>${o.days <= 14 && ACTIONS.makeCard ? `<button data-action="makeCard" data-id="${p.id}">${ct('makeCard')}</button>` : ''}`
+    : `<button data-action="editOcc" data-id="${o.id}">${t('editOccasion')}</button>`) + (state.people.length ? '' : `<button class="fort" data-action="newPerson">${t('addPerson')}</button>`);
+}
+const sceneCle = L => JSON.stringify([curLang(), iso(new Date()), L.map(o => [o.id, sceneNom(o), mondeO(o), +o.next])]) + state.people.length;
+function scene() {
+  const { L, k } = sceneListe();
+  if (!L.length) return empty(ic('calendar-days', 30), t('noOccasions'), `<button class="btn primary" data-action="newOcc">${t('addOccasion')}</button>`);
+  return `<section class="scene" data-cle="${esc(sceneCle(L))}"><div class="s-lueur"></div>
+    ${L.map((o, i) => `<div class="s-nom${i === k ? ' ici' : ''}" ${i === k ? '' : 'inert'}><h1>${esc(sceneNom(o))}</h1><p class="s-date">${esc(dansJ(o.days))}, ${esc(t('onDate', { d: fdate(o.next, { day: 'numeric', month: 'long' }) }))}</p><div class="s-liens">${sceneLiens(o)}</div></div>`).join('')}
+    <div class="s-prof" aria-hidden="true">${L.map((o, i) => `<div class="s-cad" data-action="sceneVa" data-k="${i}"><img src="${sceneImg(o, sceneGift(o).m)}" alt="" draggable="false"></div>`).join('')}</div>
+    <div class="s-bas">${sceneBas(L, k)}</div></section>`;
+}
+function sceneMonte() {
+  const { L, k } = sceneListe(), h = $('.scene'); if (!h) return;
+  LutinScene.monte(h, L.map(o => ({ id: o.id, j: o.days, m: mondeO(o) })), k, { change: i => { ui.sceneId = L[i].id; sceneMaj(true); } });
+}
+// met à jour la scène sans la reconstruire : les images ne clignotent pas
+function sceneMaj(doux) {
+  const { L, k } = sceneListe(), h = $('.scene'); if (!h || h.dataset.cle !== sceneCle(L)) return false;
+  const f = document.activeElement?.closest?.('.s-bas [data-action]'), sel = f && `[data-action="${f.dataset.action}"]` + (f.dataset.st ? `[data-st="${f.dataset.st}"]` : f.dataset.action === 'heroGift' ? `[data-id="${f.dataset.id}"]` : '');
+  $('.s-bas').innerHTML = sceneBas(L, k); if (sel) $('.s-bas ' + sel)?.focus({ preventScroll: true });
+  $$('.s-nom').forEach((n, i) => { n.classList.toggle('ici', i === k); n.inert = i !== k; });
+  L.forEach((o, i) => LutinScene.pose(i, sceneImg(o, sceneGift(o).m), doux && i === k));
+  return true;
+}
+function budgetAnnee() {
   // Quand toutes les fêtes de l'année sont passées, on prépare déjà l'année suivante.
   const now = new Date().getFullYear(), next = allOccasions().filter(o => o.days >= 0).map(o => o.next.getFullYear());
-  const y = next.length && Math.min(...next) > now ? now + 1 : now, b = +state.settings.yearBudget || 0;
-  const s = sums(state.gifts.filter(g => g.cycle === y));
+  const y = next.length && Math.min(...next) > now ? now + 1 : now;
+  return { y, b: +state.settings.yearBudget || 0, ...sums(state.gifts.filter(g => g.cycle === y)) };
+}
+function yearBudgetCard() {
+  const { y, b, spent, planned } = budgetAnnee();
   return `<section class="card">
     <div class="sec-head"><h3>${t('yearBudget', { y })}</h3><button class="link" data-action="openSettings">${b ? t('edit') : t('define')}</button></div>
-    ${budgetBar(s.spent, s.planned, b)}
+    ${budgetBar(spent, planned, b)}
   </section>`;
 }
 function giftItem(g, showOcc = false) {
@@ -266,30 +305,7 @@ function historyList(gifts) {
 }
 
 const VIEWS = {
-  home() {
-    const occ = allOccasions(), up = occ.filter(o => o.days >= 0);
-    const xmas = up.find(o => o.type === 'christmas');
-    const hero = xmas && xmas.days <= 60 ? xmas : up[0];
-    let h = `<section class="hello"><p class="eyebrow">${esc(fdate(new Date(), { weekday: 'long', day: 'numeric', month: 'long' }))}</p><h1>${state.me.name ? esc(t('helloName', { name: state.me.name })) : t('hello')}</h1></section>`;
-    if (hero) h += heroCard(hero);
-    for (const a of up.filter(o => o.days <= (o.remind ?? state.settings.remindDays) && giftsForOcc(o).length === 0))
-      h += `<button class="alert" data-action="newGift" data-occ="${a.id}">${ic('bell', 18)}<span>${esc(t('alertNoGift', { occ: occTitle(a), when: countdown(a.days) }))}</span><b>${t('addIdea')}</b></button>`;
-    const c = { idea: 0, bought: 0, wrapped: 0 };
-    state.gifts.forEach(g => { if (g.status in c) c[g.status]++; });
-    h += `<section class="grid3">${['idea', 'bought', 'wrapped'].map(s => `<button class="stat" data-action="go" data-route="gifts">${paquet({ status: s, personId: s })}<b>${c[s]}</b><span>${t('st_' + s + '_pl')}</span></button>`).join('')}</section>`;
-    h += yearBudgetCard();
-    h += `<section><div class="sec-head"><h2>${t('upcoming')}</h2><button class="link" data-action="go" data-route="calendar">${t('seeAll')}</button></div>
-      <div class="stack">${up.length ? up.slice(0, 4).map(occRow).join('') : empty(ic('calendar-days', 30), t('noOccasions'))}</div></section>`;
-    const nb = up.find(o => o.personId && person(o.personId));
-    const target = nb ? person(nb.personId) : state.people[0];
-    if (target) {
-      const recs = recommend(target, 3);
-      if (recs.length) h += `<section><div class="sec-head"><h2>${esc(t('ideasFor', { name: target.name }))}</h2><button class="link" data-action="openPerson" data-id="${target.id}">${t('seeAll')}</button></div><div class="stack">${recs.map(r => recCard(r, target)).join('')}</div></section>`;
-    } else {
-      h += `<section class="card tip"><div class="tip-ico">${ic('users', 22)}</div><div><h3>${t('tipPeopleTitle')}</h3><p class="muted">${t('tipPeople')}</p><button class="btn primary sm" data-action="newPerson">${ic('plus', 16)}${t('addPerson')}</button></div></section>`;
-    }
-    return h;
-  },
+  home: scene,
 
   gifts() {
     let h = `<h1 class="page-title">${t('nav_gifts')}</h1>` + segmented('giftsTab', [['active', t('inProgress')], ['history', t('history')]]);
@@ -297,6 +313,9 @@ const VIEWS = {
     const occ = allOccasions();
     const active = state.gifts.filter(g => g.status !== 'given' || (g.occasionId && occ.find(o => o.id === g.occasionId && o.next.getFullYear() === g.cycle && o.days >= 0)));
     if (!active.length) return h + empty(ic('gift', 30), t('noGifts'), `<button class="btn primary" data-action="newGift">${ic('plus', 16)}${t('addGift')}</button>`);
+    const c = { idea: 0, bought: 0, wrapped: 0 };
+    state.gifts.forEach(g => { if (g.status in c) c[g.status]++; });
+    h += `<section class="grid3">${['idea', 'bought', 'wrapped'].map((s, i) => `<div class="stat">${paquet({ status: s }, i)}<b>${c[s]}</b><span>${t('st_' + s + '_pl')}</span></div>`).join('')}</section>` + yearBudgetCard();
     const groups = new Map();
     for (const g of active) { const k = g.occasionId && occ.find(o => o.id === g.occasionId) ? g.occasionId : 'none'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(g); }
     const time = k => { const o = occ.find(x => x.id === k); return o ? o.next.getTime() : 9e15; };
@@ -307,7 +326,7 @@ const VIEWS = {
       if (ui.giftOcc !== 'all' && ui.giftOcc !== k) continue;
       const o = occ.find(x => x.id === k), list = groups.get(k).sort((a, b) => STATUSES.indexOf(a.status) - STATUSES.indexOf(b.status));
       const s = o ? sums(giftsForOcc(o)) : sums(list);
-      h += `<section class="group"><div class="group-head"><div><h2 class="with-ic">${o ? oi(o.type, 20) + esc(occTitle(o)) : t('noOccasion')}</h2>${o ? `<p class="muted small">${esc(fdate(o.next, { day: 'numeric', month: 'long', year: 'numeric' }))} · ${esc(countdown(o.days))}</p>` : ''}</div>
+      h += `<section class="group bande m${o ? mondeO(o) : 3}"><div class="group-head"><div><h2 class="with-ic">${o ? oi(o.type, 20) + esc(occTitle(o)) : t('noOccasion')}</h2>${o ? `<p class="muted small">${esc(fdate(o.next, { day: 'numeric', month: 'long', year: 'numeric' }))} · ${esc(countdown(o.days))}</p>` : ''}</div>
         <button class="round-btn" data-action="newGift" data-occ="${o ? o.id : ''}" aria-label="${t('addGift')}">${ic('plus', 18)}</button></div>
         ${budgetBar(s.spent, s.planned, o?.budget || 0)}<div class="list">${list.map(g => giftItem(g)).join('')}</div></section>`;
     }
@@ -331,7 +350,7 @@ const VIEWS = {
     for (let i = 0; i < start; i++) cells += '<span></span>';
     for (let d = 1; d <= dim; d++) {
       const isToday = y === now.getFullYear() && m === now.getMonth() && d === now.getDate();
-      cells += `<button class="day ${isToday ? 'today' : ''} ${ui.calSel === d ? 'sel' : ''} ${ev[d] ? 'has' : ''}" data-action="calDay" data-d="${d}"><span>${d}</span>${ev[d] ? `<i aria-hidden="true">${ev[d].slice(0, 3).map(() => '<b></b>').join('')}</i>` : ''}</button>`;
+      cells += `<button class="day ${isToday ? 'today' : ''} ${ui.calSel === d ? 'sel' : ''} ${ev[d] ? 'has' : ''}" data-action="calDay" data-d="${d}"><span>${d}</span>${ev[d] ? `<i aria-hidden="true">${ev[d].slice(0, 3).map(o => `<b class="m${mondeO(o)}"></b>`).join('')}</i>` : ''}</button>`;
     }
     const sel = ev[ui.calSel] || [];
     const title = fdate(first, { month: 'long', year: 'numeric' });
@@ -341,7 +360,7 @@ const VIEWS = {
         <div class="cal-head"><button class="icon-btn" data-action="calMove" data-dir="-1" aria-label="${t('prev')}">‹</button><h2>${esc(title)}</h2><button class="icon-btn" data-action="calMove" data-dir="1" aria-label="${t('next')}">›</button></div>
         <div class="cal-grid wd">${wd.map(w => `<span>${esc(w)}</span>`).join('')}</div>
         <div class="cal-grid">${cells}</div>
-        ${ui.calSel ? `<div class="cal-sel"><p class="muted small">${esc(fdate(new Date(y, m, ui.calSel), { weekday: 'long', day: 'numeric', month: 'long' }))}</p>${sel.length ? sel.map(o => `<button class="mini-ev" data-action="${o.virtual ? 'openPerson' : 'editOcc'}" data-id="${o.virtual ? o.personId : o.id}">${oi(o.type, 16)}${esc(occTitle(o))}</button>`).join('') : `<button class="link" data-action="newOcc" data-date="${iso(new Date(y, m, ui.calSel))}">${ic('plus', 16)}${t('addOccasionHere')}</button>`}</div>` : ''}
+        ${ui.calSel ? `<div class="cal-sel"><p class="muted small">${esc(fdate(new Date(y, m, ui.calSel), { weekday: 'long', day: 'numeric', month: 'long' }))}</p>${sel.length ? sel.map(o => `<button class="mini-ev m${mondeO(o)}" data-action="${o.virtual ? 'openPerson' : 'editOcc'}" data-id="${o.virtual ? o.personId : o.id}">${oi(o.type, 16)}${esc(occTitle(o))}</button>`).join('') : `<button class="link" data-action="newOcc" data-date="${iso(new Date(y, m, ui.calSel))}">${ic('plus', 16)}${t('addOccasionHere')}</button>`}</div>` : ''}
       </section>
       <div class="row-btns"><button class="btn primary" data-action="newOcc">${ic('plus', 16)}${t('addOccasion')}</button><button class="btn ghost" data-action="exportIcs">${ic('smartphone', 16)}${t('addToPhoneCal')}</button></div>
       <section><div class="sec-head"><h2>${t('upcoming')}</h2></div><div class="stack">${up.length ? up.map(occRow).join('') : empty(ic('calendar-days', 30), t('noOccasions'))}</div></section>`;
@@ -355,8 +374,8 @@ const VIEWS = {
     return h + `<div class="stack">${ps.map(p => {
       const b = occ.find(o => o.id === 'bday:' + p.id);
       const planned = state.gifts.filter(g => g.personId === p.id && g.status !== 'given').length;
-      return `<div class="card person-row" data-action="openPerson" data-id="${p.id}" role="button" tabindex="0">${avatar(p)}
-        <div class="occ-main"><div class="occ-title">${esc(p.name)} ${p.relation ? `<span class="muted small">· ${esc(p.relation)}</span>` : ''}</div>
+      return `<div class="card person-row bande m${mondeP(p.id)}" data-action="openPerson" data-id="${p.id}" role="button" tabindex="0">${paquet(state.gifts.filter(g => g.personId === p.id && g.status !== 'given').sort((a, b) => STATUSES.indexOf(b.status) - STATUSES.indexOf(a.status))[0], mondeP(p.id))}
+        <div class="occ-main"><div class="occ-title">${esc(p.name)} ${p.relation ? `<span class="muted small">${esc(p.relation)}</span>` : ''}</div>
         <div class="muted small">${b ? `${esc(fdate(b.next))} · ${esc(countdown(b.days))}` : t('noBirthday')}${planned ? ` · ${planned} ${t(planned > 1 ? 'giftsLc' : 'giftLc')}` : ''}</div>
         <div class="ints">${(p.interests || []).slice(0, 6).map(i => INT_I[i] ? ic(INT_I[i], 15) : '').join('')}</div></div><span class="chev">${ic('chevron-right', 18)}</span></div>`;
     }).join('')}</div>`;
@@ -372,7 +391,7 @@ const VIEWS = {
     h += `<div class="row-btns"><button class="btn primary" data-action="newWish">${ic('plus', 16)}${t('addWish')}</button><button class="btn ghost" data-action="importHelp">${ic('inbox', 16)}${t('importList')}</button></div>`;
     const others = state.people.filter(p => state.wishes.some(w => w.ownerId === p.id));
     if (!others.length) return h + empty(ic('notebook-pen', 30), t('noWishesOthers'));
-    return h + others.map(p => `<section class="group"><div class="group-head"><div class="flex">${avatar(p, 'sm')}<h2>${esc(p.name)}</h2></div><button class="link" data-action="shareWishes" data-owner="${p.id}">🔗 ${t('share')}</button></div>
+    return h + others.map(p => `<section class="group bande m${mondeP(p.id)}"><div class="group-head"><div class="flex">${avatar(p, 'sm')}<h2>${esc(p.name)}</h2></div><button class="link" data-action="shareWishes" data-owner="${p.id}">🔗 ${t('share')}</button></div>
       <div class="list">${state.wishes.filter(w => w.ownerId === p.id).map(wishItem).join('')}</div></section>`).join('');
   }
 };
@@ -393,10 +412,12 @@ function render() {
   $$('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.route === route));
   $$('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
   $$('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
-  const v = $('#view');
+  const v = $('#view'), changed = lastRoute !== route, { b, spent } = budgetAnnee();
+  $('#bud').innerHTML = b ? `<span>${esc(t('yearBudget', { y: budgetAnnee().y }))}, </span>${money(spent)} / ${money(b)}` : esc(t('budget'));
+  if (route === 'home' && !changed && sceneMaj(true)) { stamped = null; return; }
   v.innerHTML = VIEWS[route]();
   stamped = null;
-  const changed = lastRoute !== route;
+  if (route === 'home') sceneMonte(); else LutinScene.quitte();
   if (changed) { window.scrollTo(0, 0); lastRoute = route; }
   if (window.LutinMotion) LutinMotion.view(v, changed);
   $('#fab').setAttribute('aria-label', t({ home: 'addGift', gifts: 'addGift', calendar: 'addOccasion', people: 'addPerson', wishes: 'addWish' }[route]));
@@ -861,9 +882,10 @@ const ACTIONS = {
     const g = state.gifts.find(x => x.id === d.id); if (!g || g.status === d.st) return;
     g.status = d.st;
     if (g.status === 'given' && !g.givenAt) g.givenAt = iso(new Date());
-    ui.heroGift = stamped = g.id; commit(); toast(t('st_' + g.status));
+    stamped = g.id; for (const o of allOccasions()) if (giftsForOcc(o).includes(g)) ui.heroG[o.id] = g.id; commit(); if (route !== 'home') toast(t('st_' + g.status));
   },
-  heroGift: d => { ui.heroGift = d.id; render(); },
+  heroGift: d => { ui.heroG[d.occ] = d.id; sceneMaj(true); },
+  sceneVa: d => { if (+d.k !== LutinScene.k) return LutinScene.va(+d.k); const o = sceneOccs()[+d.k], m = o && sceneGift(o).m; if (o) giftForm(m ? m.id : null, m ? {} : { occasionId: o.id }); },
   filterOcc: d => { route = 'gifts'; ui.giftsTab = 'active'; ui.giftOcc = d.id; render(); },
   newOcc: d => occForm(null, { date: d.date }),
   editOcc: d => occForm(d.id),

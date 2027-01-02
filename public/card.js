@@ -334,14 +334,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
   ACTIONS.makeCard = dd => cardForm(dd.id);
-  const origHome = VIEWS.home;
-  VIEWS.home = function () {
-    const h = origHome();
-    const soon = allOccasions().filter(o => o.virtual && o.days >= 0 && o.days <= 14 && person(o.personId));
-    if (!soon.length) return h;
-    const cta = soon.map(o => `<button class="alert" data-action="makeCard" data-id="${o.personId}"><span>${esc(ct('soon', { name: o.personName, when: countdown(o.days) }))}</span><b>${ct('go')} →</b></button>`).join('');
-    const i = h.indexOf('</section>');
-    return i < 0 ? h + cta : h.slice(0, i + 10) + cta + h.slice(i + 10);
-  };
+  lastRoute = null;
   if (state && route === 'home') render();
 });
