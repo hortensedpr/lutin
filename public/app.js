@@ -265,6 +265,7 @@ function sceneMaj(doux) {
   const f = document.activeElement?.closest?.('.s-bas [data-action]'), sel = f && `[data-action="${f.dataset.action}"]` + (f.dataset.st ? `[data-st="${f.dataset.st}"]` : f.dataset.action === 'heroGift' ? `[data-id="${f.dataset.id}"]` : '');
   $('.s-bas').innerHTML = sceneBas(L, k); if (sel) $('.s-bas ' + sel)?.focus({ preventScroll: true });
   $$('.s-nom').forEach((n, i) => { n.classList.toggle('ici', i === k); n.inert = i !== k; });
+  LutinScene.va(k); LutinScene.mesure();
   L.forEach((o, i) => LutinScene.pose(i, sceneImg(o, sceneGift(o).m), doux && i === k));
   return true;
 }
@@ -509,6 +510,8 @@ function giftForm(id, preset = {}, back) {
       } else {
         state.gifts.push({ id: uid(), ...data, cycle: o ? o.next.getFullYear() : new Date().getFullYear(), createdAt: iso(new Date()), givenAt: status === 'given' ? iso(new Date()) : '', wishId: preset.wishId || '' });
         if (preset.wishId) { const w = state.wishes.find(x => x.id === preset.wishId); if (w) w.reserved = true; }
+        // l'accueil montre ce qu'on vient d'ajouter
+        if (o) { ui.sceneId = o.id; ui.heroG[o.id] = state.gifts.at(-1).id; }
       }
       commit(); toast(t('saved'));
       back ? back() : closeSheet();
@@ -596,7 +599,7 @@ function personForm(id, back) {
       if (!name) { f.name.focus(); f.name.classList.add('err'); return; }
       const data = { name, relation: clip(f.relation.value, 40), birthday: f.birthday.value, budget: num(f.budget.value), notes: clip(f.notes.value, 500), interests: $$('input[name=interests]:checked', f).map(i => i.value) };
       let pid = id;
-      if (id) Object.assign(p, data); else { pid = uid(); state.people.push({ id: pid, ...data }); }
+      if (id) Object.assign(p, data); else { pid = uid(); state.people.push({ id: pid, ...data }); if (data.birthday) ui.sceneId = 'bday:' + pid; }
       commit(); toast(t('saved'));
       openPerson(pid);
     };

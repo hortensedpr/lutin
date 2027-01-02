@@ -26,7 +26,7 @@
     });
     if (large) mes = { large, W: Math.min(r.height * .86, r.width * .54), x: r.width * .665, y: r.height * .5 };
     else {
-      const y0 = haut ? haut.getBoundingClientRect().bottom - r.top - 12 : r.height * .24, y1 = bas.top - r.top, h = y1 - y0;
+      const y0 = haut ? haut.parentNode.offsetTop + haut.offsetTop + haut.offsetHeight - 12 : r.height * .24, y1 = bas.top - r.top, h = y1 - y0;
       const W = Math.min(r.width * 1.03, h * 1.5); mes = { large, W, y0, x: r.width / 2, y: y0 + h * .53 - W * .075 };
     }
     el.querySelectorAll('.s-cad').forEach(c => { c.style.width = c.style.height = mes.W + 'px'; c.style.left = mes.x + 'px'; c.style.top = mes.y + 'px'; });
